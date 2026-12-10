@@ -1,0 +1,125 @@
+t=1 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=0 retained_bytes=0 tip_seq=0 term1_cursor=0 term2_cursor=0
+t=254 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=200 retained_bytes=196 tip_seq=1 term1_cursor=1 term2_cursor=1
+t=506 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=394256 retained_bytes=394240 tip_seq=4 term1_cursor=4 term2_cursor=4
+t=758 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=1051016 retained_bytes=1050980 tip_seq=9 term1_cursor=9 term2_cursor=9
+t=1011 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=1707776 retained_bytes=1707720 tip_seq=14 term1_cursor=14 term2_cursor=14
+t=1264 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2364336 retained_bytes=2364460 tip_seq=19 term1_cursor=19 term2_cursor=19
+t=1518 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=2889852 tip_seq=23 term1_cursor=23 term2_cursor=23
+t=1772 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=3546592 tip_seq=28 term1_cursor=28 term2_cursor=28
+t=2026 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=4203332 tip_seq=33 term1_cursor=33 term2_cursor=33
+t=2280 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=4860072 tip_seq=38 term1_cursor=38 term2_cursor=38
+t=2536 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=5516812 tip_seq=43 term1_cursor=43 term2_cursor=43
+t=2791 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=6173552 tip_seq=48 term1_cursor=48 term2_cursor=48
+t=3049 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=6698944 tip_seq=52 term1_cursor=52 term2_cursor=52
+t=3306 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=7355684 tip_seq=57 term1_cursor=57 term2_cursor=57
+t=3563 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=8012424 tip_seq=62 term1_cursor=62 term2_cursor=62
+t=3819 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=8669164 tip_seq=67 term1_cursor=67 term2_cursor=67
+t=4075 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=9325904 tip_seq=72 term1_cursor=72 term2_cursor=72
+t=4330 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=9982644 tip_seq=77 term1_cursor=77 term2_cursor=77
+t=4588 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=10639384 tip_seq=82 term1_cursor=82 term2_cursor=82
+t=4844 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=11296124 tip_seq=87 term1_cursor=87 term2_cursor=87
+t=5102 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2627040 retained_bytes=11952864 tip_seq=92 term1_cursor=92 term2_cursor=92
+t=5363 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2627040 retained_bytes=12609604 tip_seq=97 term1_cursor=97 term2_cursor=97
+t=5621 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2627040 retained_bytes=13266344 tip_seq=102 term1_cursor=102 term2_cursor=102
+t=5879 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2627040 retained_bytes=13923084 tip_seq=107 term1_cursor=107 term2_cursor=106
+t=6143 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=14448476 tip_seq=111 term1_cursor=111 term2_cursor=111
+t=6405 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=15105216 tip_seq=116 term1_cursor=116 term2_cursor=116
+t=6668 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=15761956 tip_seq=121 term1_cursor=121 term2_cursor=121
+t=6927 DIAGNOSIS=BURST_LAG | observations: write_rate_bytes_s=2627040 (>=524288 => heavy edits) both_terms_behind=1 both_poll_age<1500ms retained_bytes=16550044 tip_seq=127
+t=7185 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=17075436 tip_seq=131 term1_cursor=131 term2_cursor=131
+t=7444 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=17732176 tip_seq=136 term1_cursor=136 term2_cursor=136
+t=7703 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=18388916 tip_seq=141 term1_cursor=141 term2_cursor=141
+t=7965 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=19045656 tip_seq=146 term1_cursor=146 term2_cursor=146
+t=8230 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=19702396 tip_seq=151 term1_cursor=151 term2_cursor=151
+t=8490 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=20359136 tip_seq=156 term1_cursor=156 term2_cursor=156
+t=8752 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=21015876 tip_seq=161 term1_cursor=161 term2_cursor=161
+t=9013 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=21672616 tip_seq=166 term1_cursor=166 term2_cursor=166
+t=9274 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=22329356 tip_seq=171 term1_cursor=171 term2_cursor=171
+t=9535 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=22986096 tip_seq=176 term1_cursor=176 term2_cursor=176
+t=9798 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=23642836 tip_seq=181 term1_cursor=181 term2_cursor=181
+t=10060 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=24299576 tip_seq=186 term1_cursor=186 term2_cursor=186
+t=10322 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=24956316 tip_seq=191 term1_cursor=191 term2_cursor=191
+t=10586 DIAGNOSIS=BURST_LAG | observations: write_rate_bytes_s=2627040 (>=524288 => heavy edits) both_terms_behind=1 both_poll_age<1500ms retained_bytes=25744404 tip_seq=197
+t=10849 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2627040 retained_bytes=26401144 tip_seq=202 term1_cursor=202 term2_cursor=202
+t=11112 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2627040 retained_bytes=27057884 tip_seq=207 term1_cursor=207 term2_cursor=207
+t=11375 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2627040 retained_bytes=27714624 tip_seq=212 term1_cursor=212 term2_cursor=212
+t=11646 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=28371364 tip_seq=217 term1_cursor=217 term2_cursor=217
+t=11912 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=29028104 tip_seq=222 term1_cursor=222 term2_cursor=222
+t=12179 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=29684844 tip_seq=227 term1_cursor=227 term2_cursor=227
+t=12443 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=30341584 tip_seq=232 term1_cursor=232 term2_cursor=232
+t=12715 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=30998324 tip_seq=237 term1_cursor=237 term2_cursor=237
+t=12986 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=31655064 tip_seq=242 term1_cursor=242 term2_cursor=242
+t=13257 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=32311804 tip_seq=247 term1_cursor=247 term2_cursor=247
+t=13528 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=33099892 tip_seq=253 term1_cursor=252 term2_cursor=253
+t=13801 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=33756632 tip_seq=258 term1_cursor=258 term2_cursor=258
+t=14068 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=34413372 tip_seq=263 term1_cursor=263 term2_cursor=263
+t=14334 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=35070112 tip_seq=268 term1_cursor=268 term2_cursor=268
+t=14600 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=35726852 tip_seq=273 term1_cursor=273 term2_cursor=273
+t=14872 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=36383592 tip_seq=278 term1_cursor=278 term2_cursor=278
+t=15140 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2627040 retained_bytes=37171680 tip_seq=284 term1_cursor=284 term2_cursor=284
+t=15413 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2627040 retained_bytes=37828420 tip_seq=289 term1_cursor=289 term2_cursor=289
+t=15683 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=38485160 tip_seq=294 term1_cursor=294 term2_cursor=294
+t=15955 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=39141900 tip_seq=299 term1_cursor=299 term2_cursor=299
+t=16228 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=39798640 tip_seq=304 term1_cursor=304 term2_cursor=304
+t=16504 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2627040 retained_bytes=40586728 tip_seq=310 term1_cursor=310 term2_cursor=310
+t=16778 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=41243468 tip_seq=315 term1_cursor=315 term2_cursor=315
+t=17053 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=41900208 tip_seq=320 term1_cursor=320 term2_cursor=320
+t=17305 DIAGNOSIS=UNREACHABLE
+t=17576 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=262704 retained_bytes=42294252 tip_seq=323 term1_cursor=323 term2_cursor=323
+t=17845 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=919464 retained_bytes=42950992 tip_seq=328 term1_cursor=328 term2_cursor=328
+t=18122 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=1576224 retained_bytes=43607732 tip_seq=333 term1_cursor=333 term2_cursor=333
+t=18396 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2364336 retained_bytes=44395820 tip_seq=339 term1_cursor=339 term2_cursor=339
+t=18671 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=45052560 tip_seq=344 term1_cursor=344 term2_cursor=344
+t=18942 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=45709300 tip_seq=349 term1_cursor=349 term2_cursor=349
+t=19213 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2627040 retained_bytes=46497388 tip_seq=355 term1_cursor=354 term2_cursor=355
+t=19484 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2627040 retained_bytes=47154128 tip_seq=360 term1_cursor=360 term2_cursor=360
+t=19761 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2495688 retained_bytes=47810868 tip_seq=365 term1_cursor=365 term2_cursor=365
+t=20046 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=2364336 retained_bytes=48336260 tip_seq=369 term1_cursor=369 term2_cursor=369
+t=20317 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=1576224 retained_bytes=48336260 tip_seq=369 term1_cursor=369 term2_cursor=369
+t=20589 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=919464 retained_bytes=48336260 tip_seq=369 term1_cursor=369 term2_cursor=369
+t=20864 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=262704 retained_bytes=48336260 tip_seq=369 term1_cursor=369 term2_cursor=369
+t=21140 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=0 retained_bytes=48336260 tip_seq=369 term1_cursor=369 term2_cursor=369
+t=21418 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=0 retained_bytes=48336260 tip_seq=369 term1_cursor=369 term2_cursor=369
+t=21695 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=0 retained_bytes=48336260 tip_seq=369 term1_cursor=369 term2_cursor=369
+t=21967 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=0 retained_bytes=48336260 tip_seq=369 term1_cursor=369 term2_cursor=369
+t=22241 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=0 retained_bytes=48336260 tip_seq=369 term1_cursor=369 term2_cursor=369
+t=22519 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=0 retained_bytes=48336260 tip_seq=369 term1_cursor=369 term2_cursor=369
+t=22797 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=0 retained_bytes=48336260 tip_seq=369 term1_cursor=369 term2_cursor=369
+t=23075 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=0 retained_bytes=48336260 tip_seq=369 term1_cursor=369 term2_cursor=369
+t=23370 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=0 retained_bytes=48336260 tip_seq=369 term1_cursor=369 term2_cursor=369
+t=23642 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=0 retained_bytes=48336260 tip_seq=369 term1_cursor=369 term2_cursor=369
+t=23913 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=0 retained_bytes=48336260 tip_seq=369 term1_cursor=369 term2_cursor=369
+t=24186 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=0 retained_bytes=48336260 tip_seq=369 term1_cursor=369 term2_cursor=369
+t=24457 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=0 retained_bytes=48336260 tip_seq=369 term1_cursor=369 term2_cursor=369
+t=24746 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=0 retained_bytes=48336260 tip_seq=369 term1_cursor=369 term2_cursor=369
+t=25019 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=0 retained_bytes=48336260 tip_seq=369 term1_cursor=369 term2_cursor=369
+t=25297 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=5347 (>=1500 => no polling) term2_flat_ticks=19 (cursor not advancing) term2_lag_bytes=262696 other_term_poll_fresh=0 write_rate_bytes_s=262704 retained_bytes=48598956 tip_seq=371
+t=25573 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=5623 (>=1500 => no polling) term2_flat_ticks=20 (cursor not advancing) term2_lag_bytes=919436 other_term_poll_fresh=0 write_rate_bytes_s=919464 retained_bytes=49255696 tip_seq=376
+t=25846 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=5900 (>=1500 => no polling) term2_flat_ticks=21 (cursor not advancing) term2_lag_bytes=1576176 other_term_poll_fresh=0 write_rate_bytes_s=1576224 retained_bytes=49912436 tip_seq=381
+t=26131 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=6174 (>=1500 => no polling) term2_flat_ticks=22 (cursor not advancing) term2_lag_bytes=2364264 other_term_poll_fresh=0 write_rate_bytes_s=2364336 retained_bytes=50700524 tip_seq=387
+t=26415 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=6459 (>=1500 => no polling) term2_flat_ticks=23 (cursor not advancing) term2_lag_bytes=3021004 other_term_poll_fresh=0 write_rate_bytes_s=2495688 retained_bytes=51357264 tip_seq=392
+t=26702 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=6743 (>=1500 => no polling) term2_flat_ticks=24 (cursor not advancing) term2_lag_bytes=3677744 other_term_poll_fresh=0 write_rate_bytes_s=2495688 retained_bytes=52014004 tip_seq=397
+t=26979 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=7029 (>=1500 => no polling) term2_flat_ticks=25 (cursor not advancing) term2_lag_bytes=4465832 other_term_poll_fresh=0 write_rate_bytes_s=2495688 retained_bytes=52802092 tip_seq=403
+t=27260 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=7306 (>=1500 => no polling) term2_flat_ticks=26 (cursor not advancing) term2_lag_bytes=5122572 other_term_poll_fresh=0 write_rate_bytes_s=2495688 retained_bytes=53458832 tip_seq=408
+t=27547 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=7589 (>=1500 => no polling) term2_flat_ticks=27 (cursor not advancing) term2_lag_bytes=5910660 other_term_poll_fresh=0 write_rate_bytes_s=2627040 retained_bytes=54246920 tip_seq=414
+t=27832 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=7874 (>=1500 => no polling) term2_flat_ticks=28 (cursor not advancing) term2_lag_bytes=6567400 other_term_poll_fresh=0 write_rate_bytes_s=2495688 retained_bytes=54903660 tip_seq=419
+t=28120 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=8159 (>=1500 => no polling) term2_flat_ticks=29 (cursor not advancing) term2_lag_bytes=7224140 other_term_poll_fresh=0 write_rate_bytes_s=2495688 retained_bytes=55560400 tip_seq=424
+t=28407 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=8447 (>=1500 => no polling) term2_flat_ticks=30 (cursor not advancing) term2_lag_bytes=8012228 other_term_poll_fresh=0 write_rate_bytes_s=2495688 retained_bytes=56348488 tip_seq=430
+t=28689 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=8735 (>=1500 => no polling) term2_flat_ticks=31 (cursor not advancing) term2_lag_bytes=8668968 other_term_poll_fresh=0 write_rate_bytes_s=2495688 retained_bytes=57005228 tip_seq=435
+t=28968 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=9016 (>=1500 => no polling) term2_flat_ticks=32 (cursor not advancing) term2_lag_bytes=9457056 other_term_poll_fresh=0 write_rate_bytes_s=2495688 retained_bytes=57793316 tip_seq=441
+t=29250 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=9297 (>=1500 => no polling) term2_flat_ticks=33 (cursor not advancing) term2_lag_bytes=10113796 other_term_poll_fresh=0 write_rate_bytes_s=2495688 retained_bytes=58450056 tip_seq=446
+t=29535 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=9579 (>=1500 => no polling) term2_flat_ticks=34 (cursor not advancing) term2_lag_bytes=10901884 other_term_poll_fresh=0 write_rate_bytes_s=2627040 retained_bytes=59238144 tip_seq=452
+t=29817 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=9863 (>=1500 => no polling) term2_flat_ticks=35 (cursor not advancing) term2_lag_bytes=11558624 other_term_poll_fresh=0 write_rate_bytes_s=2495688 retained_bytes=59894884 tip_seq=457
+t=30099 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=10144 (>=1500 => no polling) term2_flat_ticks=36 (cursor not advancing) term2_lag_bytes=12215364 other_term_poll_fresh=0 write_rate_bytes_s=2495688 retained_bytes=60551624 tip_seq=462
+t=30381 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=10426 (>=1500 => no polling) term2_flat_ticks=37 (cursor not advancing) term2_lag_bytes=12609408 other_term_poll_fresh=0 write_rate_bytes_s=2101632 retained_bytes=60945668 tip_seq=465
+t=30664 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=10708 (>=1500 => no polling) term2_flat_ticks=38 (cursor not advancing) term2_lag_bytes=12609408 other_term_poll_fresh=0 write_rate_bytes_s=1444872 retained_bytes=60945668 tip_seq=465
+APPROVE term=2 -> OK ARMED SNAP 465
+t=30949 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=1182168 retained_bytes=525392 tip_seq=469 term1_cursor=469 term2_cursor=465
+t=31201 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=1182168 retained_bytes=1182132 tip_seq=474 term1_cursor=474 term2_cursor=474
+t=31453 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=1838928 retained_bytes=1838872 tip_seq=479 term1_cursor=479 term2_cursor=479
+t=31704 DIAGNOSIS=UNREACHABLE
+t=31956 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=0 retained_bytes=2101568 tip_seq=465 term1_cursor=481 term2_cursor=481
+t=32209 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=656760 retained_bytes=2758308 tip_seq=486 term1_cursor=486 term2_cursor=486
+t=32462 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=1313520 retained_bytes=3415048 tip_seq=491 term1_cursor=491 term2_cursor=491
+t=32715 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=1838928 retained_bytes=3940440 tip_seq=495 term1_cursor=495 term2_cursor=495
+t=32969 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=1838928 retained_bytes=3940440 tip_seq=495 term1_cursor=495 term2_cursor=495

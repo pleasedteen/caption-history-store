@@ -1,0 +1,2 @@
+[3588799ms SERVICE] wal replay: 0 batches, tip=0
+[3588799ms SERVICE] listening on 127.0.0.1:7199, dir=work/smoke

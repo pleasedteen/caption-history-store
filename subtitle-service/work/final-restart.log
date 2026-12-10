@@ -1,0 +1,16 @@
+./restart_lag.sh: line 42: 81667 Killed                  "$BIN/service" --port "$PORT" --dir "$WORK/data" > "$WORK/svc.log" 2>&1
+  service SIGKILLed; restarting on same data dir
+  [9512964ms SERVICE] wal replay: 100 batches, tip=0
+  [9512965ms SERVICE] restored term 1 cursor=60 mode=NORMAL snap=0
+  [9512965ms SERVICE] restored term 2 cursor=60 mode=NORMAL snap=0
+  BOARD OK hash= slots=512
+  BOARD PASS mismatches=0 expected_slots=512 actual_slots=512
+  [32m[PASS][0m T1 board correct after kill-restart
+  BOARD OK hash= slots=512
+  BOARD PASS mismatches=0 expected_slots=512 actual_slots=512
+  [32m[PASS][0m T2 board correct after kill-restart
+  SEQ PASS applied=150 runs=[1..150 ] check_range=1..150
+  [32m[PASS][0m T1 no gaps/dups across restart
+  SEQ PASS applied=150 runs=[1..150 ] check_range=1..150
+  [32m[PASS][0m T2 no gaps/dups across restart
+  RESTART-LAG PASS=4 FAIL=0

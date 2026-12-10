@@ -1,0 +1,16 @@
+  [t+56ms] service up
+  [t+17194ms] 320 batches done
+  [t+17562ms] restart+catchup done
+  [t+25134ms] T2 observed stopped
+  [t+29332ms] backlog built
+  [t+29396ms] T2 drained backlog
+  [t+32924ms] round finished
+  [t+56ms] service up
+  [t+17167ms] 320 batches done
+  [t+17534ms] restart+catchup done
+  [t+25269ms] T2 observed stopped
+  [t+29452ms] backlog built
+  [t+30704ms] approval sent
+  [t+31654ms] post-switch batches sent
+  [t+31697ms] switch landed
+  [t+33228ms] round finished

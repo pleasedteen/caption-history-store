@@ -1,0 +1,7 @@
+  [dbg] round=1 ROUND_T0=1796874632621
+  [t+55ms] service up
+  [t+17075ms] 320 batches done
+  [t+17446ms] restart+catchup done
+  [t+25186ms] T2 observed stopped
+  [t+29341ms] backlog built
+  [t+29405ms] T2 drained backlog

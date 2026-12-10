@@ -1,0 +1,4 @@
+[9512964ms SERVICE] wal replay: 100 batches, tip=0
+[9512965ms SERVICE] restored term 1 cursor=60 mode=NORMAL snap=0
+[9512965ms SERVICE] restored term 2 cursor=60 mode=NORMAL snap=0
+[9512965ms SERVICE] listening on 127.0.0.1:7310, dir=/workspace/subtitle-service/work/restart-lag/data

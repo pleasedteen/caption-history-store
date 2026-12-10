@@ -1,0 +1,6 @@
+[5246269ms SERVICE] wal replay: 0 batches, tip=0
+[5246269ms SERVICE] listening on 127.0.0.1:7188, dir=work/mt
+[5247586ms SERVICE] compaction start: base batch 1, 1 retained
+[5247587ms SERVICE] rebuild armed for term 2 at batch 1
+[5247589ms SERVICE] compaction done: snap=1, retained now 0
+[5247698ms SERVICE] term 2 snapshot delivered at batch 1, normal mode

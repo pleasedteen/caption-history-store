@@ -1,0 +1,110 @@
+
+================ ROUND 1 (approve=0) ================
+  dir size before release: 57M (58845958 B)
+  --- content verification (round 1) ---
+  BOARD OK hash= slots=512
+  BOARD PASS mismatches=0 expected_slots=512 actual_slots=512
+  [32m[PASS][0m T1 full board matches expected content
+  BOARD OK hash= slots=512
+  BOARD PASS mismatches=0 expected_slots=512 actual_slots=512
+  [32m[PASS][0m T2 full board matches expected content
+  SEQ PASS applied=481 runs=[1..481 ] check_range=1..481
+  [32m[PASS][0m T1 received batches in strict order, none skipped
+  SEQ PASS applied=481 runs=[1..481 ] check_range=1..481
+  [32m[PASS][0m T2 received ALL owed batches after unapproved stop
+  final data dir: 61M (63049222 B)
+  wal raw=63049164 B gzip=63058813 B ratio=1.000
+  [32m[PASS][0m replacement content is incompressible (gzip >= 90%)
+
+================ ROUND 2 (approve=2) ================
+  dir size before release: 57M (58845958 B)
+  shrink: 91 ms, persisted=2101326 B, actual dir=2101326 B (was 59M)
+  [32m[PASS][0m persisted files <=12MiB within 3s
+  [32m[PASS][0m actual data dir below 12 MiB
+  --- content verification (round 2) ---
+  BOARD OK hash= slots=512
+  BOARD PASS mismatches=0 expected_slots=512 actual_slots=512
+  [32m[PASS][0m T1 full board matches expected content
+  BOARD OK hash= slots=512
+  BOARD PASS mismatches=0 expected_slots=512 actual_slots=512
+  [32m[PASS][0m T2 full board matches expected content
+  SEQ PASS applied=495 runs=[1..495 ] check_range=1..481
+  [32m[PASS][0m T1 received batches in strict order, none skipped
+  SEQ OK snapshot skip 369 -> 466
+  SEQ PASS applied=399 runs=[1..369 466..495 ] check_range=1..369
+  [32m[PASS][0m T2 pre-rebuild history applied in order
+  SEQ OK snapshot skip 369 -> 466
+  SEQ PASS applied=399 runs=[1..369 466..495 ] check_range=466..495
+  [32m[PASS][0m T2 post-switch batches continue in order after labelled snapshot
+  [32m[PASS][0m T2 held old board during download then atomic switch
+  BOARD OK hash= slots=512
+  BOARD PASS mismatches=0 expected_slots=512 actual_slots=512
+  [32m[PASS][0m snapshot board accurately corresponds to labelled batch
+  [32m[PASS][0m T1 kept original order incl. batches owed at approval
+  final data dir: 5.8M (6041886 B)
+  wal raw=3940564 B gzip=3941195 B ratio=1.000
+  [32m[PASS][0m replacement content is incompressible (gzip >= 90%)
+
+================ PHASE TIMING ================
+    [t+58ms] service up
+    [t+17002ms] 320 batches done
+    [t+17372ms] restart+catchup done
+    [t+24956ms] T2 observed stopped
+    [t+29103ms] backlog built
+    [t+29249ms] T2 drained backlog
+    [t+32839ms] round finished
+    [t+56ms] service up
+    [t+17080ms] 320 batches done
+    [t+17451ms] restart+catchup done
+    [t+25051ms] T2 observed stopped
+    [t+29192ms] backlog built
+    [t+30437ms] approval sent
+    [t+31354ms] post-switch batches sent
+    [t+31393ms] switch landed
+    [t+32892ms] round finished
+
+================ WATCHDOG DIAGNOSTIC EVIDENCE ================
+  t=26743 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=6888 (>=1500 => no polling) term2_flat_ticks=25 (cursor not advancing) term2_lag_bytes=4465832 other_term_poll_fresh=0 write_rate_bytes_s=2627040 retained_bytes=52802092 tip_seq=403
+  t=27019 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=7163 (>=1500 => no polling) term2_flat_ticks=26 (cursor not advancing) term2_lag_bytes=5122572 other_term_poll_fresh=0 write_rate_bytes_s=2495688 retained_bytes=53458832 tip_seq=408
+  t=27296 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=7439 (>=1500 => no polling) term2_flat_ticks=27 (cursor not advancing) term2_lag_bytes=5779312 other_term_poll_fresh=0 write_rate_bytes_s=2495688 retained_bytes=54115572 tip_seq=413
+  t=27574 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=7716 (>=1500 => no polling) term2_flat_ticks=28 (cursor not advancing) term2_lag_bytes=6567400 other_term_poll_fresh=0 write_rate_bytes_s=2627040 retained_bytes=54903660 tip_seq=419
+  t=27852 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=7994 (>=1500 => no polling) term2_flat_ticks=29 (cursor not advancing) term2_lag_bytes=7224140 other_term_poll_fresh=0 write_rate_bytes_s=2495688 retained_bytes=55560400 tip_seq=424
+  t=28130 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=8272 (>=1500 => no polling) term2_flat_ticks=30 (cursor not advancing) term2_lag_bytes=8012228 other_term_poll_fresh=0 write_rate_bytes_s=2627040 retained_bytes=56348488 tip_seq=430
+  t=28408 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=8550 (>=1500 => no polling) term2_flat_ticks=31 (cursor not advancing) term2_lag_bytes=8668968 other_term_poll_fresh=0 write_rate_bytes_s=2495688 retained_bytes=57005228 tip_seq=435
+  t=28688 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=8828 (>=1500 => no polling) term2_flat_ticks=32 (cursor not advancing) term2_lag_bytes=9325708 other_term_poll_fresh=0 write_rate_bytes_s=2495688 retained_bytes=57661968 tip_seq=440
+  t=28969 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=9108 (>=1500 => no polling) term2_flat_ticks=33 (cursor not advancing) term2_lag_bytes=10113796 other_term_poll_fresh=0 write_rate_bytes_s=2627040 retained_bytes=58450056 tip_seq=446
+  t=29249 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=9389 (>=1500 => no polling) term2_flat_ticks=34 (cursor not advancing) term2_lag_bytes=10770536 other_term_poll_fresh=0 write_rate_bytes_s=2495688 retained_bytes=59106796 tip_seq=451
+  t=29530 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=9669 (>=1500 => no polling) term2_flat_ticks=35 (cursor not advancing) term2_lag_bytes=11558624 other_term_poll_fresh=0 write_rate_bytes_s=2627040 retained_bytes=59894884 tip_seq=457
+  t=29813 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=9950 (>=1500 => no polling) term2_flat_ticks=36 (cursor not advancing) term2_lag_bytes=12215364 other_term_poll_fresh=0 write_rate_bytes_s=2495688 retained_bytes=60551624 tip_seq=462
+  t=30095 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=10233 (>=1500 => no polling) term2_flat_ticks=37 (cursor not advancing) term2_lag_bytes=12609408 other_term_poll_fresh=0 write_rate_bytes_s=2232984 retained_bytes=60945668 tip_seq=465
+  t=30377 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=10515 (>=1500 => no polling) term2_flat_ticks=38 (cursor not advancing) term2_lag_bytes=12609408 other_term_poll_fresh=0 write_rate_bytes_s=1444872 retained_bytes=60945668 tip_seq=465
+  APPROVE term=2 -> OK ARMED SNAP 465
+  t=30630 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=1313520 retained_bytes=525392 tip_seq=469 term1_cursor=469 term2_cursor=465
+  t=30882 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=1313520 retained_bytes=1182132 tip_seq=474 term1_cursor=474 term2_cursor=474
+  t=31134 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=1707576 retained_bytes=1707524 tip_seq=478 term1_cursor=478 term2_cursor=478
+  t=31386 DIAGNOSIS=UNREACHABLE
+  t=31639 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=0 retained_bytes=2101568 tip_seq=465 term1_cursor=481 term2_cursor=481
+  t=31892 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=656760 retained_bytes=2758308 tip_seq=486 term1_cursor=486 term2_cursor=486
+  t=32145 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=1313520 retained_bytes=3415048 tip_seq=491 term1_cursor=491 term2_cursor=491
+  t=32397 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=1838928 retained_bytes=3940440 tip_seq=495 term1_cursor=495 term2_cursor=495
+  t=32651 DIAGNOSIS=NORMAL | observations: write_rate_bytes_s=1838928 retained_bytes=3940440 tip_seq=495 term1_cursor=495 term2_cursor=495
+
+  BURST_LAG observations (both behind, high write rate):
+    samples=0
+  STUCK observations (named terminal, stale poll, flat cursor):
+    t=29813 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=9950 (>=1500 => no polling) term2_flat_ticks=36 (cursor not advancing) term2_lag_bytes=12215364 other_term_poll_fresh=0 write_rate_bytes_s=2495688 retained_bytes=60551624 tip_seq=462
+    t=30095 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=10233 (>=1500 => no polling) term2_flat_ticks=37 (cursor not advancing) term2_lag_bytes=12609408 other_term_poll_fresh=0 write_rate_bytes_s=2232984 retained_bytes=60945668 tip_seq=465
+    t=30377 DIAGNOSIS=STUCK term=2 | observations: term2_last_poll_age_ms=10515 (>=1500 => no polling) term2_flat_ticks=38 (cursor not advancing) term2_lag_bytes=12609408 other_term_poll_fresh=0 write_rate_bytes_s=1444872 retained_bytes=60945668 tip_seq=465
+  approval calls:
+    1
+
+================ WRITE LATENCY ================
+  round 1:
+    batches=481 p50=1ms p99=27ms max=56ms avg=2ms over_1s=0
+  round 2:
+    batches=495 p50=1ms p99=25ms max=264ms avg=2ms over_1s=0
+
+================ SUMMARY ================
+  total wall time: 65s (limit 80s)
+  PASS=16 FAIL=0
+  [32m[PASS][0m completed within 80 s
