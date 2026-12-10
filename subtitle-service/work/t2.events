@@ -1,406 +1,411 @@
-CONNECTED
-APPLIED seq=1 nops=9
-APPLIED seq=2 nops=32
-APPLIED seq=3 nops=32
-APPLIED seq=4 nops=32
-APPLIED seq=5 nops=32
-APPLIED seq=6 nops=32
-APPLIED seq=7 nops=32
-APPLIED seq=8 nops=32
-APPLIED seq=9 nops=32
-APPLIED seq=10 nops=32
-APPLIED seq=11 nops=32
-APPLIED seq=12 nops=32
-APPLIED seq=13 nops=32
-APPLIED seq=14 nops=32
-APPLIED seq=15 nops=32
-APPLIED seq=16 nops=32
-APPLIED seq=17 nops=32
-APPLIED seq=18 nops=32
-APPLIED seq=19 nops=32
-APPLIED seq=20 nops=32
-APPLIED seq=21 nops=32
-APPLIED seq=22 nops=32
-APPLIED seq=23 nops=32
-APPLIED seq=24 nops=32
-APPLIED seq=25 nops=32
-APPLIED seq=26 nops=32
-APPLIED seq=27 nops=32
-APPLIED seq=28 nops=32
-APPLIED seq=29 nops=32
-APPLIED seq=30 nops=32
-APPLIED seq=31 nops=32
-APPLIED seq=32 nops=32
-APPLIED seq=33 nops=32
-APPLIED seq=34 nops=32
-APPLIED seq=35 nops=32
-APPLIED seq=36 nops=32
-APPLIED seq=37 nops=32
-APPLIED seq=38 nops=32
-APPLIED seq=39 nops=32
-APPLIED seq=40 nops=32
-APPLIED seq=41 nops=32
-APPLIED seq=42 nops=32
-APPLIED seq=43 nops=32
-APPLIED seq=44 nops=32
-APPLIED seq=45 nops=32
-APPLIED seq=46 nops=32
-APPLIED seq=47 nops=32
-APPLIED seq=48 nops=32
-APPLIED seq=49 nops=32
-APPLIED seq=50 nops=32
-APPLIED seq=51 nops=32
-APPLIED seq=52 nops=32
-APPLIED seq=53 nops=32
-APPLIED seq=54 nops=32
-APPLIED seq=55 nops=32
-APPLIED seq=56 nops=32
-APPLIED seq=57 nops=32
-APPLIED seq=58 nops=32
-APPLIED seq=59 nops=32
-APPLIED seq=60 nops=32
-APPLIED seq=61 nops=32
-APPLIED seq=62 nops=32
-APPLIED seq=63 nops=32
-APPLIED seq=64 nops=32
-APPLIED seq=65 nops=32
-APPLIED seq=66 nops=32
-APPLIED seq=67 nops=32
-APPLIED seq=68 nops=32
-APPLIED seq=69 nops=32
-APPLIED seq=70 nops=32
-APPLIED seq=71 nops=32
-APPLIED seq=72 nops=32
-APPLIED seq=73 nops=32
-APPLIED seq=74 nops=32
-APPLIED seq=75 nops=32
-APPLIED seq=76 nops=32
-APPLIED seq=77 nops=32
-APPLIED seq=78 nops=32
-APPLIED seq=79 nops=32
-APPLIED seq=80 nops=32
-APPLIED seq=81 nops=32
-APPLIED seq=82 nops=32
-APPLIED seq=83 nops=32
-APPLIED seq=84 nops=32
-APPLIED seq=85 nops=32
-APPLIED seq=86 nops=32
-APPLIED seq=87 nops=32
-APPLIED seq=88 nops=32
-APPLIED seq=89 nops=32
-APPLIED seq=90 nops=32
-APPLIED seq=91 nops=32
-APPLIED seq=92 nops=32
-APPLIED seq=93 nops=32
-APPLIED seq=94 nops=32
-APPLIED seq=95 nops=32
-APPLIED seq=96 nops=32
-APPLIED seq=97 nops=32
-APPLIED seq=98 nops=32
-APPLIED seq=99 nops=32
-APPLIED seq=100 nops=32
-APPLIED seq=101 nops=32
-APPLIED seq=102 nops=32
-APPLIED seq=103 nops=32
-APPLIED seq=104 nops=32
-APPLIED seq=105 nops=32
-APPLIED seq=106 nops=32
-APPLIED seq=107 nops=32
-APPLIED seq=108 nops=32
-APPLIED seq=109 nops=32
-APPLIED seq=110 nops=32
-APPLIED seq=111 nops=32
-APPLIED seq=112 nops=32
-APPLIED seq=113 nops=32
-APPLIED seq=114 nops=32
-APPLIED seq=115 nops=32
-APPLIED seq=116 nops=32
-APPLIED seq=117 nops=32
-APPLIED seq=118 nops=32
-APPLIED seq=119 nops=32
-APPLIED seq=120 nops=32
-APPLIED seq=121 nops=32
-APPLIED seq=122 nops=32
-APPLIED seq=123 nops=32
-APPLIED seq=124 nops=32
-APPLIED seq=125 nops=32
-APPLIED seq=126 nops=32
-APPLIED seq=127 nops=32
-APPLIED seq=128 nops=32
-APPLIED seq=129 nops=32
-APPLIED seq=130 nops=32
-APPLIED seq=131 nops=32
-APPLIED seq=132 nops=32
-APPLIED seq=133 nops=32
-APPLIED seq=134 nops=32
-APPLIED seq=135 nops=32
-APPLIED seq=136 nops=32
-APPLIED seq=137 nops=32
-APPLIED seq=138 nops=32
-APPLIED seq=139 nops=32
-APPLIED seq=140 nops=32
-APPLIED seq=141 nops=32
-APPLIED seq=142 nops=32
-APPLIED seq=143 nops=32
-APPLIED seq=144 nops=32
-APPLIED seq=145 nops=32
-APPLIED seq=146 nops=32
-APPLIED seq=147 nops=32
-APPLIED seq=148 nops=32
-APPLIED seq=149 nops=32
-APPLIED seq=150 nops=32
-APPLIED seq=151 nops=32
-APPLIED seq=152 nops=32
-APPLIED seq=153 nops=32
-APPLIED seq=154 nops=32
-APPLIED seq=155 nops=32
-APPLIED seq=156 nops=32
-APPLIED seq=157 nops=32
-APPLIED seq=158 nops=32
-APPLIED seq=159 nops=32
-APPLIED seq=160 nops=32
-APPLIED seq=161 nops=32
-APPLIED seq=162 nops=32
-APPLIED seq=163 nops=32
-APPLIED seq=164 nops=32
-APPLIED seq=165 nops=32
-APPLIED seq=166 nops=32
-APPLIED seq=167 nops=32
-APPLIED seq=168 nops=32
-APPLIED seq=169 nops=32
-APPLIED seq=170 nops=32
-APPLIED seq=171 nops=32
-APPLIED seq=172 nops=32
-APPLIED seq=173 nops=32
-APPLIED seq=174 nops=32
-APPLIED seq=175 nops=32
-APPLIED seq=176 nops=32
-APPLIED seq=177 nops=32
-APPLIED seq=178 nops=32
-APPLIED seq=179 nops=32
-APPLIED seq=180 nops=32
-APPLIED seq=181 nops=32
-APPLIED seq=182 nops=32
-APPLIED seq=183 nops=32
-APPLIED seq=184 nops=32
-APPLIED seq=185 nops=32
-APPLIED seq=186 nops=32
-APPLIED seq=187 nops=32
-APPLIED seq=188 nops=32
-APPLIED seq=189 nops=32
-APPLIED seq=190 nops=32
-APPLIED seq=191 nops=32
-APPLIED seq=192 nops=32
-APPLIED seq=193 nops=32
-APPLIED seq=194 nops=32
-APPLIED seq=195 nops=32
-APPLIED seq=196 nops=32
-APPLIED seq=197 nops=32
-APPLIED seq=198 nops=32
-APPLIED seq=199 nops=32
-APPLIED seq=200 nops=32
-APPLIED seq=201 nops=32
-APPLIED seq=202 nops=32
-APPLIED seq=203 nops=32
-APPLIED seq=204 nops=32
-APPLIED seq=205 nops=32
-APPLIED seq=206 nops=32
-APPLIED seq=207 nops=32
-APPLIED seq=208 nops=32
-APPLIED seq=209 nops=32
-APPLIED seq=210 nops=32
-APPLIED seq=211 nops=32
-APPLIED seq=212 nops=32
-APPLIED seq=213 nops=32
-APPLIED seq=214 nops=32
-APPLIED seq=215 nops=32
-APPLIED seq=216 nops=32
-APPLIED seq=217 nops=32
-APPLIED seq=218 nops=32
-APPLIED seq=219 nops=32
-APPLIED seq=220 nops=32
-APPLIED seq=221 nops=32
-APPLIED seq=222 nops=32
-APPLIED seq=223 nops=32
-APPLIED seq=224 nops=32
-APPLIED seq=225 nops=32
-APPLIED seq=226 nops=32
-APPLIED seq=227 nops=32
-APPLIED seq=228 nops=32
-APPLIED seq=229 nops=32
-APPLIED seq=230 nops=32
-APPLIED seq=231 nops=32
-APPLIED seq=232 nops=32
-APPLIED seq=233 nops=32
-APPLIED seq=234 nops=32
-APPLIED seq=235 nops=32
-APPLIED seq=236 nops=32
-APPLIED seq=237 nops=32
-APPLIED seq=238 nops=32
-APPLIED seq=239 nops=32
-APPLIED seq=240 nops=32
-APPLIED seq=241 nops=32
-APPLIED seq=242 nops=32
-APPLIED seq=243 nops=32
-APPLIED seq=244 nops=32
-APPLIED seq=245 nops=32
-APPLIED seq=246 nops=32
-APPLIED seq=247 nops=32
-APPLIED seq=248 nops=32
-APPLIED seq=249 nops=32
-APPLIED seq=250 nops=32
-APPLIED seq=251 nops=32
-APPLIED seq=252 nops=32
-APPLIED seq=253 nops=32
-APPLIED seq=254 nops=32
-APPLIED seq=255 nops=32
-APPLIED seq=256 nops=32
-APPLIED seq=257 nops=32
-APPLIED seq=258 nops=32
-APPLIED seq=259 nops=32
-APPLIED seq=260 nops=32
-APPLIED seq=261 nops=32
-APPLIED seq=262 nops=32
-APPLIED seq=263 nops=32
-APPLIED seq=264 nops=32
-APPLIED seq=265 nops=32
-APPLIED seq=266 nops=32
-APPLIED seq=267 nops=32
-APPLIED seq=268 nops=32
-APPLIED seq=269 nops=32
-APPLIED seq=270 nops=32
-APPLIED seq=271 nops=32
-APPLIED seq=272 nops=32
-APPLIED seq=273 nops=32
-APPLIED seq=274 nops=32
-APPLIED seq=275 nops=32
-APPLIED seq=276 nops=32
-APPLIED seq=277 nops=32
-APPLIED seq=278 nops=32
-APPLIED seq=279 nops=32
-APPLIED seq=280 nops=32
-APPLIED seq=281 nops=32
-APPLIED seq=282 nops=32
-APPLIED seq=283 nops=32
-APPLIED seq=284 nops=32
-APPLIED seq=285 nops=32
-APPLIED seq=286 nops=32
-APPLIED seq=287 nops=32
-APPLIED seq=288 nops=32
-APPLIED seq=289 nops=32
-APPLIED seq=290 nops=32
-APPLIED seq=291 nops=32
-APPLIED seq=292 nops=32
-APPLIED seq=293 nops=32
-APPLIED seq=294 nops=32
-APPLIED seq=295 nops=32
-APPLIED seq=296 nops=32
-APPLIED seq=297 nops=32
-APPLIED seq=298 nops=32
-APPLIED seq=299 nops=32
-APPLIED seq=300 nops=32
-APPLIED seq=301 nops=32
-APPLIED seq=302 nops=32
-APPLIED seq=303 nops=32
-APPLIED seq=304 nops=32
-APPLIED seq=305 nops=32
-APPLIED seq=306 nops=32
-APPLIED seq=307 nops=32
-APPLIED seq=308 nops=32
-APPLIED seq=309 nops=32
-APPLIED seq=310 nops=32
-APPLIED seq=311 nops=32
-APPLIED seq=312 nops=32
-APPLIED seq=313 nops=32
-APPLIED seq=314 nops=32
-APPLIED seq=315 nops=32
-APPLIED seq=316 nops=32
-APPLIED seq=317 nops=32
-APPLIED seq=318 nops=32
-APPLIED seq=319 nops=32
-APPLIED seq=320 nops=32
-APPLIED seq=321 nops=32
-APPLIED seq=322 nops=32
-APPLIED seq=323 nops=32
-APPLIED seq=324 nops=32
-APPLIED seq=325 nops=32
-APPLIED seq=326 nops=32
-APPLIED seq=327 nops=32
-APPLIED seq=328 nops=32
-APPLIED seq=329 nops=32
-APPLIED seq=330 nops=32
-APPLIED seq=331 nops=32
-APPLIED seq=332 nops=32
-APPLIED seq=333 nops=32
-APPLIED seq=334 nops=32
-APPLIED seq=335 nops=32
-APPLIED seq=336 nops=32
-APPLIED seq=337 nops=32
-APPLIED seq=338 nops=32
-APPLIED seq=339 nops=32
-APPLIED seq=340 nops=32
-APPLIED seq=341 nops=32
-APPLIED seq=342 nops=32
-APPLIED seq=343 nops=32
-APPLIED seq=344 nops=32
-APPLIED seq=345 nops=32
-APPLIED seq=346 nops=32
-APPLIED seq=347 nops=32
-APPLIED seq=348 nops=32
-APPLIED seq=349 nops=32
-APPLIED seq=350 nops=32
-APPLIED seq=351 nops=32
-APPLIED seq=352 nops=32
-APPLIED seq=353 nops=32
-APPLIED seq=354 nops=32
-APPLIED seq=355 nops=32
-APPLIED seq=356 nops=32
-APPLIED seq=357 nops=32
-APPLIED seq=358 nops=32
-APPLIED seq=359 nops=32
-APPLIED seq=360 nops=32
-APPLIED seq=361 nops=32
-APPLIED seq=362 nops=32
-APPLIED seq=363 nops=32
-APPLIED seq=364 nops=32
-APPLIED seq=365 nops=32
-APPLIED seq=366 nops=32
-APPLIED seq=367 nops=32
-APPLIED seq=368 nops=32
-APPLIED seq=369 nops=32
+WORKER_START id=2 primary=7100 backup=0
+CONNECTED line=primary port=7100
+APPLIED seq=1 nops=9 line=primary
+APPLIED seq=2 nops=32 line=primary
+APPLIED seq=3 nops=32 line=primary
+APPLIED seq=4 nops=32 line=primary
+APPLIED seq=5 nops=32 line=primary
+APPLIED seq=6 nops=32 line=primary
+APPLIED seq=7 nops=32 line=primary
+APPLIED seq=8 nops=32 line=primary
+APPLIED seq=9 nops=32 line=primary
+APPLIED seq=10 nops=32 line=primary
+APPLIED seq=11 nops=32 line=primary
+APPLIED seq=12 nops=32 line=primary
+APPLIED seq=13 nops=32 line=primary
+APPLIED seq=14 nops=32 line=primary
+APPLIED seq=15 nops=32 line=primary
+APPLIED seq=16 nops=32 line=primary
+APPLIED seq=17 nops=32 line=primary
+APPLIED seq=18 nops=32 line=primary
+APPLIED seq=19 nops=32 line=primary
+APPLIED seq=20 nops=32 line=primary
+APPLIED seq=21 nops=32 line=primary
+APPLIED seq=22 nops=32 line=primary
+APPLIED seq=23 nops=32 line=primary
+APPLIED seq=24 nops=32 line=primary
+APPLIED seq=25 nops=32 line=primary
+APPLIED seq=26 nops=32 line=primary
+APPLIED seq=27 nops=32 line=primary
+APPLIED seq=28 nops=32 line=primary
+APPLIED seq=29 nops=32 line=primary
+APPLIED seq=30 nops=32 line=primary
+APPLIED seq=31 nops=32 line=primary
+APPLIED seq=32 nops=32 line=primary
+APPLIED seq=33 nops=32 line=primary
+APPLIED seq=34 nops=32 line=primary
+APPLIED seq=35 nops=32 line=primary
+APPLIED seq=36 nops=32 line=primary
+APPLIED seq=37 nops=32 line=primary
+APPLIED seq=38 nops=32 line=primary
+APPLIED seq=39 nops=32 line=primary
+APPLIED seq=40 nops=32 line=primary
+APPLIED seq=41 nops=32 line=primary
+APPLIED seq=42 nops=32 line=primary
+APPLIED seq=43 nops=32 line=primary
+APPLIED seq=44 nops=32 line=primary
+APPLIED seq=45 nops=32 line=primary
+APPLIED seq=46 nops=32 line=primary
+APPLIED seq=47 nops=32 line=primary
+APPLIED seq=48 nops=32 line=primary
+APPLIED seq=49 nops=32 line=primary
+APPLIED seq=50 nops=32 line=primary
+APPLIED seq=51 nops=32 line=primary
+APPLIED seq=52 nops=32 line=primary
+APPLIED seq=53 nops=32 line=primary
+APPLIED seq=54 nops=32 line=primary
+APPLIED seq=55 nops=32 line=primary
+APPLIED seq=56 nops=32 line=primary
+APPLIED seq=57 nops=32 line=primary
+APPLIED seq=58 nops=32 line=primary
+APPLIED seq=59 nops=32 line=primary
+APPLIED seq=60 nops=32 line=primary
+APPLIED seq=61 nops=32 line=primary
+APPLIED seq=62 nops=32 line=primary
+APPLIED seq=63 nops=32 line=primary
+APPLIED seq=64 nops=32 line=primary
+APPLIED seq=65 nops=32 line=primary
+APPLIED seq=66 nops=32 line=primary
+APPLIED seq=67 nops=32 line=primary
+APPLIED seq=68 nops=32 line=primary
+APPLIED seq=69 nops=32 line=primary
+APPLIED seq=70 nops=32 line=primary
+APPLIED seq=71 nops=32 line=primary
+APPLIED seq=72 nops=32 line=primary
+APPLIED seq=73 nops=32 line=primary
+APPLIED seq=74 nops=32 line=primary
+APPLIED seq=75 nops=32 line=primary
+APPLIED seq=76 nops=32 line=primary
+APPLIED seq=77 nops=32 line=primary
+APPLIED seq=78 nops=32 line=primary
+APPLIED seq=79 nops=32 line=primary
+APPLIED seq=80 nops=32 line=primary
+APPLIED seq=81 nops=32 line=primary
+APPLIED seq=82 nops=32 line=primary
+APPLIED seq=83 nops=32 line=primary
+APPLIED seq=84 nops=32 line=primary
+APPLIED seq=85 nops=32 line=primary
+APPLIED seq=86 nops=32 line=primary
+APPLIED seq=87 nops=32 line=primary
+APPLIED seq=88 nops=32 line=primary
+APPLIED seq=89 nops=32 line=primary
+APPLIED seq=90 nops=32 line=primary
+APPLIED seq=91 nops=32 line=primary
+APPLIED seq=92 nops=32 line=primary
+APPLIED seq=93 nops=32 line=primary
+APPLIED seq=94 nops=32 line=primary
+APPLIED seq=95 nops=32 line=primary
+APPLIED seq=96 nops=32 line=primary
+APPLIED seq=97 nops=32 line=primary
+APPLIED seq=98 nops=32 line=primary
+APPLIED seq=99 nops=32 line=primary
+APPLIED seq=100 nops=32 line=primary
+APPLIED seq=101 nops=32 line=primary
+APPLIED seq=102 nops=32 line=primary
+APPLIED seq=103 nops=32 line=primary
+APPLIED seq=104 nops=32 line=primary
+APPLIED seq=105 nops=32 line=primary
+APPLIED seq=106 nops=32 line=primary
+APPLIED seq=107 nops=32 line=primary
+APPLIED seq=108 nops=32 line=primary
+APPLIED seq=109 nops=32 line=primary
+APPLIED seq=110 nops=32 line=primary
+APPLIED seq=111 nops=32 line=primary
+APPLIED seq=112 nops=32 line=primary
+APPLIED seq=113 nops=32 line=primary
+APPLIED seq=114 nops=32 line=primary
+APPLIED seq=115 nops=32 line=primary
+APPLIED seq=116 nops=32 line=primary
+APPLIED seq=117 nops=32 line=primary
+APPLIED seq=118 nops=32 line=primary
+APPLIED seq=119 nops=32 line=primary
+APPLIED seq=120 nops=32 line=primary
+APPLIED seq=121 nops=32 line=primary
+APPLIED seq=122 nops=32 line=primary
+APPLIED seq=123 nops=32 line=primary
+APPLIED seq=124 nops=32 line=primary
+APPLIED seq=125 nops=32 line=primary
+APPLIED seq=126 nops=32 line=primary
+APPLIED seq=127 nops=32 line=primary
+APPLIED seq=128 nops=32 line=primary
+APPLIED seq=129 nops=32 line=primary
+APPLIED seq=130 nops=32 line=primary
+APPLIED seq=131 nops=32 line=primary
+APPLIED seq=132 nops=32 line=primary
+APPLIED seq=133 nops=32 line=primary
+APPLIED seq=134 nops=32 line=primary
+APPLIED seq=135 nops=32 line=primary
+APPLIED seq=136 nops=32 line=primary
+APPLIED seq=137 nops=32 line=primary
+APPLIED seq=138 nops=32 line=primary
+APPLIED seq=139 nops=32 line=primary
+APPLIED seq=140 nops=32 line=primary
+APPLIED seq=141 nops=32 line=primary
+APPLIED seq=142 nops=32 line=primary
+APPLIED seq=143 nops=32 line=primary
+APPLIED seq=144 nops=32 line=primary
+APPLIED seq=145 nops=32 line=primary
+APPLIED seq=146 nops=32 line=primary
+APPLIED seq=147 nops=32 line=primary
+APPLIED seq=148 nops=32 line=primary
+APPLIED seq=149 nops=32 line=primary
+APPLIED seq=150 nops=32 line=primary
+APPLIED seq=151 nops=32 line=primary
+APPLIED seq=152 nops=32 line=primary
+APPLIED seq=153 nops=32 line=primary
+APPLIED seq=154 nops=32 line=primary
+APPLIED seq=155 nops=32 line=primary
+APPLIED seq=156 nops=32 line=primary
+APPLIED seq=157 nops=32 line=primary
+APPLIED seq=158 nops=32 line=primary
+APPLIED seq=159 nops=32 line=primary
+APPLIED seq=160 nops=32 line=primary
+APPLIED seq=161 nops=32 line=primary
+APPLIED seq=162 nops=32 line=primary
+APPLIED seq=163 nops=32 line=primary
+APPLIED seq=164 nops=32 line=primary
+APPLIED seq=165 nops=32 line=primary
+APPLIED seq=166 nops=32 line=primary
+APPLIED seq=167 nops=32 line=primary
+APPLIED seq=168 nops=32 line=primary
+APPLIED seq=169 nops=32 line=primary
+APPLIED seq=170 nops=32 line=primary
+APPLIED seq=171 nops=32 line=primary
+APPLIED seq=172 nops=32 line=primary
+APPLIED seq=173 nops=32 line=primary
+APPLIED seq=174 nops=32 line=primary
+APPLIED seq=175 nops=32 line=primary
+APPLIED seq=176 nops=32 line=primary
+APPLIED seq=177 nops=32 line=primary
+APPLIED seq=178 nops=32 line=primary
+APPLIED seq=179 nops=32 line=primary
+APPLIED seq=180 nops=32 line=primary
+APPLIED seq=181 nops=32 line=primary
+APPLIED seq=182 nops=32 line=primary
+APPLIED seq=183 nops=32 line=primary
+APPLIED seq=184 nops=32 line=primary
+APPLIED seq=185 nops=32 line=primary
+APPLIED seq=186 nops=32 line=primary
+APPLIED seq=187 nops=32 line=primary
+APPLIED seq=188 nops=32 line=primary
+APPLIED seq=189 nops=32 line=primary
+APPLIED seq=190 nops=32 line=primary
+APPLIED seq=191 nops=32 line=primary
+APPLIED seq=192 nops=32 line=primary
+APPLIED seq=193 nops=32 line=primary
+APPLIED seq=194 nops=32 line=primary
+APPLIED seq=195 nops=32 line=primary
+APPLIED seq=196 nops=32 line=primary
+APPLIED seq=197 nops=32 line=primary
+APPLIED seq=198 nops=32 line=primary
+APPLIED seq=199 nops=32 line=primary
+APPLIED seq=200 nops=32 line=primary
+APPLIED seq=201 nops=32 line=primary
+APPLIED seq=202 nops=32 line=primary
+APPLIED seq=203 nops=32 line=primary
+APPLIED seq=204 nops=32 line=primary
+APPLIED seq=205 nops=32 line=primary
+APPLIED seq=206 nops=32 line=primary
+APPLIED seq=207 nops=32 line=primary
+APPLIED seq=208 nops=32 line=primary
+APPLIED seq=209 nops=32 line=primary
+APPLIED seq=210 nops=32 line=primary
+APPLIED seq=211 nops=32 line=primary
+APPLIED seq=212 nops=32 line=primary
+APPLIED seq=213 nops=32 line=primary
+APPLIED seq=214 nops=32 line=primary
+APPLIED seq=215 nops=32 line=primary
+APPLIED seq=216 nops=32 line=primary
+APPLIED seq=217 nops=32 line=primary
+APPLIED seq=218 nops=32 line=primary
+APPLIED seq=219 nops=32 line=primary
+APPLIED seq=220 nops=32 line=primary
+APPLIED seq=221 nops=32 line=primary
+APPLIED seq=222 nops=32 line=primary
+APPLIED seq=223 nops=32 line=primary
+APPLIED seq=224 nops=32 line=primary
+APPLIED seq=225 nops=32 line=primary
+APPLIED seq=226 nops=32 line=primary
+APPLIED seq=227 nops=32 line=primary
+APPLIED seq=228 nops=32 line=primary
+APPLIED seq=229 nops=32 line=primary
+APPLIED seq=230 nops=32 line=primary
+APPLIED seq=231 nops=32 line=primary
+APPLIED seq=232 nops=32 line=primary
+APPLIED seq=233 nops=32 line=primary
+APPLIED seq=234 nops=32 line=primary
+APPLIED seq=235 nops=32 line=primary
+APPLIED seq=236 nops=32 line=primary
+APPLIED seq=237 nops=32 line=primary
+APPLIED seq=238 nops=32 line=primary
+APPLIED seq=239 nops=32 line=primary
+APPLIED seq=240 nops=32 line=primary
+APPLIED seq=241 nops=32 line=primary
+APPLIED seq=242 nops=32 line=primary
+APPLIED seq=243 nops=32 line=primary
+APPLIED seq=244 nops=32 line=primary
+APPLIED seq=245 nops=32 line=primary
+APPLIED seq=246 nops=32 line=primary
+APPLIED seq=247 nops=32 line=primary
+APPLIED seq=248 nops=32 line=primary
+APPLIED seq=249 nops=32 line=primary
+APPLIED seq=250 nops=32 line=primary
+APPLIED seq=251 nops=32 line=primary
+APPLIED seq=252 nops=32 line=primary
+APPLIED seq=253 nops=32 line=primary
+APPLIED seq=254 nops=32 line=primary
+APPLIED seq=255 nops=32 line=primary
+APPLIED seq=256 nops=32 line=primary
+APPLIED seq=257 nops=32 line=primary
+APPLIED seq=258 nops=32 line=primary
+APPLIED seq=259 nops=32 line=primary
+APPLIED seq=260 nops=32 line=primary
+APPLIED seq=261 nops=32 line=primary
+APPLIED seq=262 nops=32 line=primary
+APPLIED seq=263 nops=32 line=primary
+APPLIED seq=264 nops=32 line=primary
+APPLIED seq=265 nops=32 line=primary
+APPLIED seq=266 nops=32 line=primary
+APPLIED seq=267 nops=32 line=primary
+APPLIED seq=268 nops=32 line=primary
+APPLIED seq=269 nops=32 line=primary
+APPLIED seq=270 nops=32 line=primary
+APPLIED seq=271 nops=32 line=primary
+APPLIED seq=272 nops=32 line=primary
+APPLIED seq=273 nops=32 line=primary
+APPLIED seq=274 nops=32 line=primary
+APPLIED seq=275 nops=32 line=primary
+APPLIED seq=276 nops=32 line=primary
+APPLIED seq=277 nops=32 line=primary
+APPLIED seq=278 nops=32 line=primary
+APPLIED seq=279 nops=32 line=primary
+APPLIED seq=280 nops=32 line=primary
+APPLIED seq=281 nops=32 line=primary
+APPLIED seq=282 nops=32 line=primary
+APPLIED seq=283 nops=32 line=primary
+APPLIED seq=284 nops=32 line=primary
+APPLIED seq=285 nops=32 line=primary
+APPLIED seq=286 nops=32 line=primary
+APPLIED seq=287 nops=32 line=primary
+APPLIED seq=288 nops=32 line=primary
+APPLIED seq=289 nops=32 line=primary
+APPLIED seq=290 nops=32 line=primary
+APPLIED seq=291 nops=32 line=primary
+APPLIED seq=292 nops=32 line=primary
+APPLIED seq=293 nops=32 line=primary
+APPLIED seq=294 nops=32 line=primary
+APPLIED seq=295 nops=32 line=primary
+APPLIED seq=296 nops=32 line=primary
+APPLIED seq=297 nops=32 line=primary
+APPLIED seq=298 nops=32 line=primary
+APPLIED seq=299 nops=32 line=primary
+APPLIED seq=300 nops=32 line=primary
+APPLIED seq=301 nops=32 line=primary
+APPLIED seq=302 nops=32 line=primary
+APPLIED seq=303 nops=32 line=primary
+APPLIED seq=304 nops=32 line=primary
+APPLIED seq=305 nops=32 line=primary
+APPLIED seq=306 nops=32 line=primary
+APPLIED seq=307 nops=32 line=primary
+APPLIED seq=308 nops=32 line=primary
+APPLIED seq=309 nops=32 line=primary
+APPLIED seq=310 nops=32 line=primary
+APPLIED seq=311 nops=32 line=primary
+APPLIED seq=312 nops=32 line=primary
+APPLIED seq=313 nops=32 line=primary
+APPLIED seq=314 nops=32 line=primary
+APPLIED seq=315 nops=32 line=primary
+APPLIED seq=316 nops=32 line=primary
+APPLIED seq=317 nops=32 line=primary
+APPLIED seq=318 nops=32 line=primary
+APPLIED seq=319 nops=32 line=primary
+APPLIED seq=320 nops=32 line=primary
+APPLIED seq=321 nops=32 line=primary
+CONNECTED line=primary port=7100
+APPLIED seq=322 nops=32 line=primary
+APPLIED seq=323 nops=32 line=primary
+APPLIED seq=324 nops=32 line=primary
+APPLIED seq=325 nops=32 line=primary
+APPLIED seq=326 nops=32 line=primary
+APPLIED seq=327 nops=32 line=primary
+APPLIED seq=328 nops=32 line=primary
+APPLIED seq=329 nops=32 line=primary
+APPLIED seq=330 nops=32 line=primary
+APPLIED seq=331 nops=32 line=primary
+APPLIED seq=332 nops=32 line=primary
+APPLIED seq=333 nops=32 line=primary
+APPLIED seq=334 nops=32 line=primary
+APPLIED seq=335 nops=32 line=primary
+APPLIED seq=336 nops=32 line=primary
+APPLIED seq=337 nops=32 line=primary
+APPLIED seq=338 nops=32 line=primary
+APPLIED seq=339 nops=32 line=primary
+APPLIED seq=340 nops=32 line=primary
+APPLIED seq=341 nops=32 line=primary
+APPLIED seq=342 nops=32 line=primary
+APPLIED seq=343 nops=32 line=primary
+APPLIED seq=344 nops=32 line=primary
+APPLIED seq=345 nops=32 line=primary
+APPLIED seq=346 nops=32 line=primary
+APPLIED seq=347 nops=32 line=primary
+APPLIED seq=348 nops=32 line=primary
+APPLIED seq=349 nops=32 line=primary
+APPLIED seq=350 nops=32 line=primary
+APPLIED seq=351 nops=32 line=primary
+APPLIED seq=352 nops=32 line=primary
+APPLIED seq=353 nops=32 line=primary
+APPLIED seq=354 nops=32 line=primary
+APPLIED seq=355 nops=32 line=primary
+APPLIED seq=356 nops=32 line=primary
+APPLIED seq=357 nops=32 line=primary
+APPLIED seq=358 nops=32 line=primary
+APPLIED seq=359 nops=32 line=primary
+APPLIED seq=360 nops=32 line=primary
+APPLIED seq=361 nops=32 line=primary
+APPLIED seq=362 nops=32 line=primary
+APPLIED seq=363 nops=32 line=primary
+APPLIED seq=364 nops=32 line=primary
+APPLIED seq=365 nops=32 line=primary
+APPLIED seq=366 nops=32 line=primary
+APPLIED seq=367 nops=32 line=primary
+APPLIED seq=368 nops=32 line=primary
+APPLIED seq=369 nops=32 line=primary
 STOP
+STOP data connection closed
 RESUME
-RECONNECTED after resume
+RESUME
+CONNECTED line=primary port=7100
 REBUILD_ENTER snap=465 old_cursor=369
 SWITCH_BEGIN snap=465 old_hash=2339261599b931293b995e9265d9bd71932af99e9b08663cb74dfe29cdb0db9d
 SWITCH_DONE snap=465 new_hash=f7254ac966c86721832cc4d6ed5c7a49383e8f12ef72dd33810992ee44373450
-APPLIED seq=466 nops=32
-APPLIED seq=467 nops=32
-APPLIED seq=468 nops=32
-APPLIED seq=469 nops=32
-APPLIED seq=470 nops=32
-APPLIED seq=471 nops=32
-APPLIED seq=472 nops=32
-APPLIED seq=473 nops=32
-APPLIED seq=474 nops=32
-APPLIED seq=475 nops=32
-APPLIED seq=476 nops=32
-APPLIED seq=477 nops=32
-APPLIED seq=478 nops=32
-APPLIED seq=479 nops=32
-APPLIED seq=480 nops=32
-APPLIED seq=481 nops=32
-APPLIED seq=482 nops=32
-APPLIED seq=483 nops=32
-APPLIED seq=484 nops=32
-APPLIED seq=485 nops=32
-APPLIED seq=486 nops=32
-APPLIED seq=487 nops=32
-APPLIED seq=488 nops=32
-APPLIED seq=489 nops=32
-APPLIED seq=490 nops=32
-APPLIED seq=491 nops=32
-APPLIED seq=492 nops=32
-APPLIED seq=493 nops=32
-APPLIED seq=494 nops=32
-APPLIED seq=495 nops=32
+APPLIED seq=466 nops=32 line=primary
+APPLIED seq=467 nops=32 line=primary
+APPLIED seq=468 nops=32 line=primary
+APPLIED seq=469 nops=32 line=primary
+APPLIED seq=470 nops=32 line=primary
+APPLIED seq=471 nops=32 line=primary
+APPLIED seq=472 nops=32 line=primary
+APPLIED seq=473 nops=32 line=primary
+APPLIED seq=474 nops=32 line=primary
+APPLIED seq=475 nops=32 line=primary
+APPLIED seq=476 nops=32 line=primary
+APPLIED seq=477 nops=32 line=primary
+APPLIED seq=478 nops=32 line=primary
+APPLIED seq=479 nops=32 line=primary
+APPLIED seq=480 nops=32 line=primary
+APPLIED seq=481 nops=32 line=primary
+CONNECTED line=primary port=7100
+APPLIED seq=482 nops=32 line=primary
+APPLIED seq=483 nops=32 line=primary
+APPLIED seq=484 nops=32 line=primary
+APPLIED seq=485 nops=32 line=primary
+APPLIED seq=486 nops=32 line=primary
+APPLIED seq=487 nops=32 line=primary
+APPLIED seq=488 nops=32 line=primary
+APPLIED seq=489 nops=32 line=primary
+APPLIED seq=490 nops=32 line=primary
+APPLIED seq=491 nops=32 line=primary
+APPLIED seq=492 nops=32 line=primary
+APPLIED seq=493 nops=32 line=primary
+APPLIED seq=494 nops=32 line=primary
+APPLIED seq=495 nops=32 line=primary

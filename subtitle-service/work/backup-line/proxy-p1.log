@@ -1,0 +1,3 @@
+[43614975ms PROXY  ] line listening on 127.0.0.1:7501 -> upstream 7400
+[43614976ms PROXY  ] ctrl listening on 127.0.0.1:7701
+[43614993ms PROXY  ] line conn cfd=5 -> 127.0.0.1:7400 delay=60ms (rtt~120ms)

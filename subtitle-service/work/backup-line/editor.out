@@ -1,0 +1,3 @@
+[43623072ms EDITOR ] checkpoint -> /workspace/subtitle-service/work/backup-line/expected-tail.dump hash=01faafd0f75f91de33e191ad63e97402f1bbb061c2bca82aeec3615179de2a30
+[43625006ms EDITOR ] checkpoint -> /workspace/subtitle-service/work/backup-line/expected-final.dump hash=32f634e9af621c64e99d103cba1661522a6ea388eaa381b65e4c0d4d4148290d
+[43625007ms EDITOR ] latency n=104 p50=1 p99=6 max=6 avg=1 over1s=0

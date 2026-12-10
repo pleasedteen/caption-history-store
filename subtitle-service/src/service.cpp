@@ -1,6 +1,9 @@
 // service.cpp — the subtitle storage service (single persistent process).
 //
-// Custom line-framed TCP protocol on one port (loopback):
+// Custom line-framed TCP protocol on loopback, served on TWO listeners that
+// share one Service instance: the primary line (--port) and the optional
+// backup receiving line (--backup-port).  Every request is tagged with the
+// listener it arrived on for per-line metrics/connection accounting.
 //   request header : one text line, tokens separated by spaces, '\n' ended
 //   request body   : binary, length given by LEN in the header
 //   response header: one text line starting OK / ERROR
@@ -8,10 +11,14 @@
 //
 // Commands:
 //   WRITE BATCH <b> LEN <n>            body: n*Batch frame (b first batch id)
-//   POLL TERM <t> CURSOR <c> MAX <m>
-//       OK TIP <t> [BAT N <k> LEN <n>]  (body: k Batch frames)
-//       OK REBUILD_PENDING SNAP <s>
-//   ACK TERM <t> CURSOR <c>
+//   POLL TERM <t> CURSOR <c> MAX <m>  (accepted on either line)
+//       OK TIP <t> [N <k> LEN <n>]     (body: k Batch frames)
+//       OK REBUILD_PENDING SNAP <s> / OK SNAP_READY SNAP <s>
+//   ACK TERM <t> CURSOR <c>            (accepted on either line)
+//   BACKUP HELLO TERM <t> CURSOR <c>   backup standby control only (no body)
+//       OK BACKUP TERM <t> BEAT <n> SWITCH <0|1> TIP <t> CURSOR <c> LINE <..>
+//   LINE SWITCH TERM <t> [LINE backup|primary]
+//       OK LINE_SWITCH TERM <t> LINE <l> AT <tip>   (arm per-term swap)
 //   SNAP TERM <t>
 //       OK SNAP <seq> LEN <n>           (body: Snapshot frame)
 //   REBUILD TERM <t>
@@ -43,12 +50,26 @@ struct TermState {
     uint64_t cursor = NO_BATCH;
     uint8_t mode = MODE_NORMAL;
     uint64_t snap_seq = NO_BATCH;
-    int64_t last_poll_ms = 0;
+    int64_t last_poll_ms = 0;          // last data-plane POLL/ACK on EITHER line
+    int64_t last_primary_data_ms = 0;
+    int64_t last_backup_data_ms = 0;
+    int64_t last_backup_beat_ms = 0;   // last BACKUP HELLO (control only)
     uint64_t polls = 0, acks = 0;
+    uint64_t primary_polls = 0, backup_polls = 0;
+    uint64_t primary_acks = 0, backup_acks = 0;
+    uint64_t primary_batch_frames = 0, primary_batch_bytes = 0;
+    uint64_t backup_batch_frames = 0, backup_batch_bytes = 0;
+    uint64_t backup_beats = 0;
+    int active_line = LINE_PRIMARY;    // line of the latest data activity
+    bool switch_req = false;          // armed by LINE SWITCH, consumed on backup POLL
+    int64_t switch_req_ms = 0;
+    uint64_t switches = 0;
+    uint64_t primary_conns = 0, backup_conns = 0; // live registered connections
 };
 
 struct Service {
     std::string dir;
+    uint16_t primary_port = 0, backup_port = 0;
     std::mutex mu;
     std::condition_variable cv;           // signalled when tip advances
     std::condition_variable compact_cv;   // signalled on cursor/arm changes
@@ -59,6 +80,9 @@ struct Service {
     uint64_t tip = NO_BATCH;
     // terminals
     std::map<uint32_t, TermState> terms;
+    // live client connections registered by their first TERM-bearing request
+    struct ConnRef { uint32_t term; int line; };
+    std::map<int, ConnRef> conn_reg;
     // rebuild
     int rebuild_target = -1;
     bool compacting = false;
@@ -77,6 +101,28 @@ struct Service {
     std::string curs_dir()  { return dir + "/cursors"; }
     std::string cursor_path(uint32_t t) {
         return curs_dir() + "/t" + std::to_string(t);
+    }
+
+    // ------------------------------------------------------------ line conns
+    // Called with mu held from the first TERM-bearing request on a conn.
+    void register_conn_locked(int fd, uint32_t term, int line) {
+        if (conn_reg.count(fd)) return;
+        conn_reg[fd] = ConnRef{term, line};
+        TermState &st = terms[term];
+        if (line == LINE_BACKUP) ++st.backup_conns;
+        else ++st.primary_conns;
+    }
+    void on_conn_closed(int fd) {
+        std::lock_guard<std::mutex> lk(mu);
+        auto it = conn_reg.find(fd);
+        if (it == conn_reg.end()) return;
+        TermState &st = terms[it->second.term];
+        if (it->second.line == LINE_BACKUP) {
+            if (st.backup_conns > 0) --st.backup_conns;
+        } else {
+            if (st.primary_conns > 0) --st.primary_conns;
+        }
+        conn_reg.erase(it);
     }
 
     // ------------------------------------------------------------ startup
@@ -244,7 +290,7 @@ struct Service {
     }
 
     // ------------------------------------------------------------ poll
-    void handle_poll(Conn &c, const std::vector<std::string> &hdr) {
+    void handle_poll(Conn &c, const std::vector<std::string> &hdr, int line) {
         uint64_t term = 0, cursor = 0, maxb = 0;
         if (!hdr_get_u64(hdr, "TERM", term) ||
             !hdr_get_u64(hdr, "CURSOR", cursor) ||
@@ -253,69 +299,191 @@ struct Service {
         }
         maxb = std::min<uint64_t>(maxb ? maxb : 1 << 20, 16ull << 20);
 
-        std::unique_lock<std::mutex> lk(mu);
-        TermState &st = terms[(uint32_t)term];
-        st.last_poll_ms = now_ms();
-        ++st.polls;
-        // A terminal that reconnects after a restart re-announces its cursor.
-        if (cursor > st.cursor && st.mode == MODE_NORMAL) st.cursor = cursor;
-        persist_cursor_locked((uint32_t)term);
-
-        // Rebuild mode: no old history, wait for the prepared snapshot.
-        if (st.mode == MODE_PENDING) {
-            if (access(snap_path().c_str(), F_OK) != 0) {
-                c.put_line("OK REBUILD_PENDING SNAP " +
-                           std::to_string(st.snap_seq));
-                return;
+        std::string reply_head, body;
+        {
+            std::unique_lock<std::mutex> lk(mu);
+            TermState &st = terms[(uint32_t)term];
+            int64_t now = now_ms();
+            st.last_poll_ms = now;
+            if (line == LINE_BACKUP) {
+                st.last_backup_data_ms = now;
+                ++st.backup_polls;
+            } else {
+                st.last_primary_data_ms = now;
+                ++st.primary_polls;
             }
-            c.put_line("OK SNAP_READY SNAP " +
-                       std::to_string(st.snap_seq));
-            return;
-        }
+            ++st.polls;
+            register_conn_locked(c.fd, (uint32_t)term, line);
+            // A terminal that reconnects after a restart re-announces its cursor.
+            if (cursor > st.cursor && st.mode == MODE_NORMAL) st.cursor = cursor;
+            persist_cursor_locked((uint32_t)term);
 
-        // Long-poll: block briefly until something new is published.
-        if (cursor >= tip) {
-            cv.wait_for(lk, std::chrono::milliseconds(100),
-                        [&] { return tip > cursor; });
+            // Consume a pending line switch the instant the terminal polls on
+            // the backup line: that is the data-plane proof the swap landed.
+            if (line == LINE_BACKUP) {
+                st.active_line = LINE_BACKUP;
+                if (st.switch_req) {
+                    st.switch_req = false;
+                    ++st.switches;
+                    logf("SERVICE", "term %llu line switch completed on backup "
+                                    "at cursor %llu",
+                         (unsigned long long)term,
+                         (unsigned long long)st.cursor);
+                }
+            } else if (!st.switch_req) {
+                st.active_line = LINE_PRIMARY;
+            }
+
+            // Rebuild mode: no old history, wait for the prepared snapshot.
+            if (st.mode == MODE_PENDING) {
+                if (access(snap_path().c_str(), F_OK) != 0) {
+                    reply_head = "OK REBUILD_PENDING SNAP " +
+                                 std::to_string(st.snap_seq);
+                } else {
+                    reply_head = "OK SNAP_READY SNAP " +
+                                 std::to_string(st.snap_seq);
+                }
+            } else {
+                // Long-poll: block briefly until something new is published.
+                if (cursor >= tip) {
+                    cv.wait_for(lk, std::chrono::milliseconds(100),
+                                [&] { return tip > cursor; });
+                }
+                if (cursor >= tip) {
+                    reply_head = "OK TIP " + std::to_string(tip) +
+                                 " N 0 LEN 0";
+                } else {
+                    // Gather frames in publication order, bounded by MAX bytes.
+                    uint32_t n = 0;
+                    for (const Batch &b : batches) {
+                        if (b.seq <= cursor) continue;
+                        std::string f = b.encode();
+                        if (!body.empty() && body.size() + f.size() > maxb) break;
+                        body += f;
+                        ++n;
+                    }
+                    if (n == 0) { // cursor before retained range (shouldn't)
+                        reply_head = "OK TIP " + std::to_string(tip) +
+                                     " N 0 LEN 0";
+                    } else {
+                        if (line == LINE_BACKUP) {
+                            st.backup_batch_frames += n;
+                            st.backup_batch_bytes += body.size();
+                        } else {
+                            st.primary_batch_frames += n;
+                            st.primary_batch_bytes += body.size();
+                        }
+                        reply_head = "OK TIP " + std::to_string(tip) +
+                                     " N " + std::to_string(n) +
+                                     " LEN " + std::to_string(body.size());
+                    }
+                }
+            }
         }
-        if (cursor >= tip) {
-            c.put_line("OK TIP " + std::to_string(tip) + " N 0 LEN 0");
-            return;
-        }
-        // Gather frames in publication order, bounded by MAX bytes.
-        std::string body;
-        uint32_t n = 0;
-        for (const Batch &b : batches) {
-            if (b.seq <= cursor) continue;
-            std::string f = b.encode();
-            if (!body.empty() && body.size() + f.size() > maxb) break;
-            body += f;
-            ++n;
-        }
-        if (n == 0) { // cursor points before history retained range (shouldn't
-            c.put_line("OK TIP " + std::to_string(tip) + " N 0 LEN 0");
-            return;
-        }
-        c.put_line("OK TIP " + std::to_string(tip) + " N " +
-                   std::to_string(n) + " LEN " + std::to_string(body.size()));
-        c.put_bytes(body.data(), body.size());
+        // Network I/O happens WITHOUT the service mutex: a stalled/slow line
+        // must never block editor WRITEs or METRICS sampling.
+        if (!c.put_line(reply_head)) return;
+        if (!body.empty()) c.put_bytes(body.data(), body.size());
     }
 
-    void handle_ack(Conn &c, const std::vector<std::string> &hdr) {
+    void handle_ack(Conn &c, const std::vector<std::string> &hdr, int line) {
         uint64_t term = 0, cursor = 0;
         if (!hdr_get_u64(hdr, "TERM", term) ||
             !hdr_get_u64(hdr, "CURSOR", cursor) || term == 0) {
             c.put_line("ERROR BAD_HEADER"); return;
         }
-        std::lock_guard<std::mutex> lk(mu);
-        TermState &st = terms[(uint32_t)term];
-        ++st.acks;
-        if (cursor > st.cursor) st.cursor = cursor;
-        st.last_poll_ms = now_ms();
-        persist_cursor_locked(term);
-        compact_cv.notify_all();
-        c.put_line("OK CURSOR " + std::to_string(st.cursor) +
-                   " TIP " + std::to_string(tip));
+        std::string reply;
+        {
+            std::lock_guard<std::mutex> lk(mu);
+            TermState &st = terms[(uint32_t)term];
+            int64_t now = now_ms();
+            st.last_poll_ms = now;
+            if (line == LINE_BACKUP) {
+                st.last_backup_data_ms = now;
+                ++st.backup_acks;
+            } else {
+                st.last_primary_data_ms = now;
+                ++st.primary_acks;
+            }
+            ++st.acks;
+            register_conn_locked(c.fd, (uint32_t)term, line);
+            if (cursor > st.cursor) st.cursor = cursor;
+            persist_cursor_locked(term);
+            compact_cv.notify_all();
+            reply = "OK CURSOR " + std::to_string(st.cursor) +
+                    " TIP " + std::to_string(tip);
+        }
+        c.put_line(reply);
+    }
+
+    // ------------------------------------------------------------ backup line
+    // Standby control channel: tiny request/reply only, NEVER batch bodies.
+    // The SWITCH flag is the public-service half of an approved line swap;
+    // the terminal promotes this (or a fresh) backup data connection when it
+    // observes the flag.
+    void handle_backup_hello(Conn &c, const std::vector<std::string> &hdr) {
+        uint64_t term = 0, cursor = 0;
+        if (!hdr_get_u64(hdr, "TERM", term) || term == 0) {
+            c.put_line("ERROR BAD_HEADER"); return;
+        }
+        hdr_get_u64(hdr, "CURSOR", cursor);
+        std::string reply;
+        {
+            std::lock_guard<std::mutex> lk(mu);
+            TermState &st = terms[(uint32_t)term];
+            st.last_backup_beat_ms = now_ms();
+            ++st.backup_beats;
+            register_conn_locked(c.fd, (uint32_t)term, LINE_BACKUP);
+            reply = "OK BACKUP TERM " + std::to_string(term) +
+                   " BEAT " + std::to_string(st.backup_beats) +
+                   " SWITCH " + (st.switch_req ? "1" : "0") +
+                   " TIP " + std::to_string(tip) +
+                   " CURSOR " + std::to_string(st.cursor) +
+                   " LINE " + (st.active_line == LINE_BACKUP ? "backup"
+                                                           : "primary");
+        }
+        c.put_line(reply);
+    }
+
+    // Duty-officer / watchdog public interface: arm a per-terminal line swap.
+    // Only the named terminal is affected; every other terminal keeps using
+    // its current line.  The old line is never touched by the service.
+    // Header shape: "LINE SWITCH TERM <t> [LINE backup|primary]".  Note the
+    // command word itself is the first "LINE" token, so the target key is the
+    // "LINE" token at index >= 1.
+    void handle_line_switch(Conn &c, const std::vector<std::string> &hdr) {
+        uint64_t term = 0;
+        if (!hdr_get_u64(hdr, "TERM", term) || term == 0) {
+            c.put_line("ERROR BAD_HEADER"); return;
+        }
+        int target = LINE_BACKUP;
+        for (size_t i = 1; i + 1 < hdr.size(); ++i) {
+            if (hdr[i] == "LINE") {
+                const std::string &v = hdr[i + 1];
+                if (v == "primary") target = LINE_PRIMARY;
+                else if (v == "backup") target = LINE_BACKUP;
+                else { c.put_line("ERROR BAD_LINE"); return; }
+                break;
+            }
+        }
+        uint64_t armed_at;
+        {
+            std::lock_guard<std::mutex> lk(mu);
+            TermState &st = terms[(uint32_t)term];
+            if (target == LINE_BACKUP) {
+                st.switch_req = true;
+                st.switch_req_ms = now_ms();
+            } else {
+                st.switch_req = false;
+            }
+            armed_at = tip;
+        }
+        logf("SERVICE", "LINE SWITCH armed term %llu -> %s at tip %llu",
+             (unsigned long long)term, target == LINE_BACKUP ? "backup" : "primary",
+             (unsigned long long)armed_at);
+        c.put_line("OK LINE_SWITCH TERM " + std::to_string(term) +
+                   " LINE " + (target == LINE_BACKUP ? "backup" : "primary") +
+                   " AT " + std::to_string(armed_at));
     }
 
     // ------------------------------------------------------------ rebuild
@@ -483,49 +651,86 @@ struct Service {
         return n;
     }
     void handle_metrics(Conn &c) {
-        std::lock_guard<std::mutex> lk(mu);
-        int64_t t = now_ms();
-        while (!write_events.empty() &&
-               t - write_events.front().ts > 1000)
-            write_events.pop_front();
-        uint64_t rate = 0;
-        for (auto &e : write_events) rate += e.bytes;
         std::string m;
-        m += "now_ms " + std::to_string(t - start_ms) + "\n";
-        m += "uptime_ms " + std::to_string(t - start_ms) + "\n";
-        m += "tip_seq " + std::to_string(tip) + "\n";
-        m += "retained_batches " + std::to_string(batches.size()) + "\n";
-        m += "retained_bytes " +
-             std::to_string([&] {
-                 uint64_t n = 0;
-                 for (auto &b : batches) n += b.encode().size();
-                 return n;
-             }()) + "\n";
-        m += "persisted_bytes " + std::to_string(persisted_bytes_locked()) + "\n";
-        m += "write_rate_bytes_s " + std::to_string(rate) + "\n";
-        m += "write_total_bytes " + std::to_string(total_write_bytes) + "\n";
-        m += "write_total_ops " + std::to_string(total_writes) + "\n";
-        m += "rebuild_target " + std::to_string(rebuild_target) + "\n";
-        m += "compacting " + std::to_string(compacting ? 1 : 0) + "\n";
-        for (auto &kv : terms) {
-            uint32_t id = kv.first; TermState &st = kv.second;
-            std::string p = "term" + std::to_string(id) + "_";
-            m += p + "cursor " + std::to_string(st.cursor) + "\n";
-            m += p + "mode " +
-                 std::to_string(st.mode == MODE_PENDING ? 1 : 0) + "\n";
-            m += p + "snap_seq " + std::to_string(st.snap_seq) + "\n";
-            m += p + "last_poll_age_ms " +
-                 std::to_string(st.last_poll_ms ? t - st.last_poll_ms : -1) +
-                 "\n";
-            m += p + "lag_batches " +
-                 std::to_string(tip > st.cursor && st.mode == MODE_NORMAL
-                                    ? tip - st.cursor : 0) + "\n";
-            m += p + "lag_bytes " +
-                 std::to_string(lag_bytes_locked(st)) + "\n";
-            m += p + "polls " + std::to_string(st.polls) + "\n";
-            m += p + "acks " + std::to_string(st.acks) + "\n";
+        {
+            std::lock_guard<std::mutex> lk(mu);
+            int64_t t = now_ms();
+            while (!write_events.empty() &&
+                   t - write_events.front().ts > 1000)
+                write_events.pop_front();
+            uint64_t rate = 0;
+            for (auto &e : write_events) rate += e.bytes;
+            m += "now_ms " + std::to_string(t - start_ms) + "\n";
+            m += "uptime_ms " + std::to_string(t - start_ms) + "\n";
+            m += "primary_port " + std::to_string(primary_port) + "\n";
+            m += "backup_port " + std::to_string(backup_port) + "\n";
+            m += "tip_seq " + std::to_string(tip) + "\n";
+            m += "retained_batches " + std::to_string(batches.size()) + "\n";
+            m += "retained_bytes " +
+                 std::to_string([&] {
+                     uint64_t n = 0;
+                     for (auto &b : batches) n += b.encode().size();
+                     return n;
+                 }()) + "\n";
+            m += "persisted_bytes " + std::to_string(persisted_bytes_locked()) + "\n";
+            m += "write_rate_bytes_s " + std::to_string(rate) + "\n";
+            m += "write_total_bytes " + std::to_string(total_write_bytes) + "\n";
+            m += "write_total_ops " + std::to_string(total_writes) + "\n";
+            m += "rebuild_target " + std::to_string(rebuild_target) + "\n";
+            m += "compacting " + std::to_string(compacting ? 1 : 0) + "\n";
+            for (auto &kv : terms) {
+                uint32_t id = kv.first; TermState &st = kv.second;
+                std::string p = "term" + std::to_string(id) + "_";
+                m += p + "cursor " + std::to_string(st.cursor) + "\n";
+                m += p + "mode " +
+                     std::to_string(st.mode == MODE_PENDING ? 1 : 0) + "\n";
+                m += p + "snap_seq " + std::to_string(st.snap_seq) + "\n";
+                m += p + "last_poll_age_ms " +
+                     std::to_string(st.last_poll_ms ? t - st.last_poll_ms : -1) +
+                     "\n";
+                m += p + "primary_poll_age_ms " +
+                     std::to_string(st.last_primary_data_ms
+                                        ? t - st.last_primary_data_ms : -1) +
+                     "\n";
+                m += p + "backup_data_age_ms " +
+                     std::to_string(st.last_backup_data_ms
+                                        ? t - st.last_backup_data_ms : -1) +
+                     "\n";
+                m += p + "backup_beat_age_ms " +
+                     std::to_string(st.last_backup_beat_ms
+                                        ? t - st.last_backup_beat_ms : -1) +
+                     "\n";
+                m += p + "line " + std::to_string(st.active_line) + "\n";
+                m += p + "switch_req " + std::to_string(st.switch_req ? 1 : 0) + "\n";
+                m += p + "switch_age_ms " +
+                     std::to_string(st.switch_req && st.switch_req_ms
+                                        ? t - st.switch_req_ms : 0) + "\n";
+                m += p + "switches " + std::to_string(st.switches) + "\n";
+                m += p + "primary_conns " + std::to_string(st.primary_conns) + "\n";
+                m += p + "backup_conns " + std::to_string(st.backup_conns) + "\n";
+                m += p + "lag_batches " +
+                     std::to_string(tip > st.cursor && st.mode == MODE_NORMAL
+                                        ? tip - st.cursor : 0) + "\n";
+                m += p + "lag_bytes " +
+                     std::to_string(lag_bytes_locked(st)) + "\n";
+                m += p + "polls " + std::to_string(st.polls) + "\n";
+                m += p + "acks " + std::to_string(st.acks) + "\n";
+                m += p + "primary_polls " + std::to_string(st.primary_polls) + "\n";
+                m += p + "backup_polls " + std::to_string(st.backup_polls) + "\n";
+                m += p + "primary_acks " + std::to_string(st.primary_acks) + "\n";
+                m += p + "backup_acks " + std::to_string(st.backup_acks) + "\n";
+                m += p + "primary_batch_frames " +
+                     std::to_string(st.primary_batch_frames) + "\n";
+                m += p + "primary_batch_bytes " +
+                     std::to_string(st.primary_batch_bytes) + "\n";
+                m += p + "backup_batch_frames " +
+                     std::to_string(st.backup_batch_frames) + "\n";
+                m += p + "backup_batch_bytes " +
+                     std::to_string(st.backup_batch_bytes) + "\n";
+                m += p + "backup_beats " + std::to_string(st.backup_beats) + "\n";
+            }
+            m += "END\n";
         }
-        m += "END\n";
         c.put_bytes(m.data(), m.size());
     }
 
@@ -538,13 +743,16 @@ struct Service {
             s += " TERM " + std::to_string(kv.first) +
                  " CURSOR " + std::to_string(kv.second.cursor) +
                  " MODE " + std::to_string(kv.second.mode) +
-                 " LAG " + std::to_string(lag_bytes_locked(kv.second));
+                 " LAG " + std::to_string(lag_bytes_locked(kv.second)) +
+                 " LINE " + (kv.second.active_line == LINE_BACKUP
+                                 ? "backup" : "primary") +
+                 " SWITCH_REQ " + (kv.second.switch_req ? "1" : "0");
         }
         c.put_line(s);
     }
 
     // ------------------------------------------------------------ dispatch
-    void client_main(int fd) {
+    void client_main(int fd, int line_kind) {
         Conn c(fd);
         for (;;) {
             std::string line;
@@ -553,8 +761,14 @@ struct Service {
             if (h.empty()) break;
             const std::string &cmd = h[0];
             if (cmd == "WRITE")        handle_write(c, h);
-            else if (cmd == "POLL")    handle_poll(c, h);
-            else if (cmd == "ACK")     handle_ack(c, h);
+            else if (cmd == "POLL")    handle_poll(c, h, line_kind);
+            else if (cmd == "ACK")     handle_ack(c, h, line_kind);
+            else if (cmd == "BACKUP")  handle_backup_hello(c, h);
+            else if (cmd == "LINE") {
+                if (h.size() >= 2 && h[1] == "SWITCH")
+                    handle_line_switch(c, h);
+                else { c.put_line("ERROR UNKNOWN_LINE_CMD"); break; }
+            }
             else if (cmd == "SNAP")    handle_snap(c, h);
             else if (cmd == "REBUILD") handle_rebuild(c, h);
             else if (cmd == "METRICS") handle_metrics(c);
@@ -562,6 +776,7 @@ struct Service {
             else if (cmd == "PING")    c.put_line("PONG");
             else { c.put_line("ERROR UNKNOWN_CMD"); break; }
         }
+        on_conn_closed(fd);
         c.close();
     }
 };
@@ -569,22 +784,7 @@ struct Service {
 static Service g_svc;
 static void on_term(int) { _exit(0); }
 
-int sub_main(int argc, char **argv) {
-    if (argc < 5 || std::string(argv[1]) != "--port" ||
-        std::string(argv[3]) != "--dir") {
-        fprintf(stderr, "usage: service --port P --dir D\n");
-        return 2;
-    }
-    uint16_t port = (uint16_t)atoi(argv[2]);
-    signal(SIGTERM, on_term);
-    signal(SIGPIPE, SIG_IGN);
-
-    g_svc.start(argv[4]);
-    std::thread(&Service::compaction_loop, &g_svc).detach();
-
-    int lfd = tcp_listen(port);
-    if (lfd < 0) return 1;
-    logf("SERVICE", "listening on 127.0.0.1:%u, dir=%s", port, argv[4]);
+static void accept_loop(int lfd, int line_kind) {
     for (;;) {
         sockaddr_in pa{}; socklen_t pl = sizeof(pa);
         int fd = accept(lfd, (sockaddr *)&pa, &pl);
@@ -594,8 +794,46 @@ int sub_main(int argc, char **argv) {
         }
         int one = 1;
         setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof(one));
-        std::thread(&Service::client_main, &g_svc, fd).detach();
+        std::thread(&Service::client_main, &g_svc, fd, line_kind).detach();
     }
+}
+
+int sub_main(int argc, char **argv) {
+    uint16_t port = 0, backup_port = 0;
+    std::string dir;
+    for (int i = 1; i < argc; ++i) {
+        std::string a = argv[i];
+        if (a == "--port" && i + 1 < argc) port = (uint16_t)atoi(argv[++i]);
+        else if (a == "--backup-port" && i + 1 < argc)
+            backup_port = (uint16_t)atoi(argv[++i]);
+        else if (a == "--dir" && i + 1 < argc) dir = argv[++i];
+    }
+    if (!port || dir.empty()) {
+        fprintf(stderr,
+                "usage: service --port P --dir D [--backup-port B]\n");
+        return 2;
+    }
+    signal(SIGTERM, on_term);
+    signal(SIGPIPE, SIG_IGN);
+
+    g_svc.primary_port = port;
+    g_svc.backup_port = backup_port;
+    g_svc.start(dir);
+    std::thread(&Service::compaction_loop, &g_svc).detach();
+
+    int lfd = tcp_listen(port);
+    if (lfd < 0) return 1;
+    logf("SERVICE", "primary line listening on 127.0.0.1:%u, dir=%s",
+         port, dir.c_str());
+    if (backup_port) {
+        int blfd = tcp_listen(backup_port);
+        if (blfd < 0) return 1;
+        logf("SERVICE", "backup line listening on 127.0.0.1:%u (control-only "
+                        "standby until a LINE SWITCH)", backup_port);
+        std::thread(accept_loop, blfd, LINE_BACKUP).detach();
+    }
+    accept_loop(lfd, LINE_PRIMARY);
+    return 0;
 }
 
 } // namespace sub

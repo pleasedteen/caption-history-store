@@ -1,0 +1,5 @@
+[43614919ms SERVICE] wal replay: 0 batches, tip=0
+[43614919ms SERVICE] primary line listening on 127.0.0.1:7400, dir=/workspace/subtitle-service/work/backup-line/data
+[43614919ms SERVICE] backup line listening on 127.0.0.1:7401 (control-only standby until a LINE SWITCH)
+[43623240ms SERVICE] LINE SWITCH armed term 2 -> backup at tip 88
+[43623539ms SERVICE] term 2 line switch completed on backup at cursor 24

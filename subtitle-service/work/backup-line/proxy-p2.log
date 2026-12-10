@@ -1,0 +1,4 @@
+[43614975ms PROXY  ] ctrl listening on 127.0.0.1:7702
+[43614976ms PROXY  ] line listening on 127.0.0.1:7502 -> upstream 7400
+[43614992ms PROXY  ] line conn cfd=6 -> 127.0.0.1:7400 delay=60ms (rtt~120ms)
+[43617553ms PROXY  ] LINE FROZEN on listen 7502 (forwarding halted, legs kept open)

@@ -1,2 +1,2 @@
-[9506181ms SERVICE] wal replay: 0 batches, tip=0
-[9506182ms SERVICE] listening on 127.0.0.1:7310, dir=/workspace/subtitle-service/work/restart-lag/data
+[43293455ms SERVICE] wal replay: 0 batches, tip=0
+[43293456ms SERVICE] primary line listening on 127.0.0.1:7310, dir=/workspace/subtitle-service/work/restart-lag/data

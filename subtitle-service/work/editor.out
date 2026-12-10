@@ -1,3 +1,3 @@
-[9503057ms EDITOR ] checkpoint -> /workspace/subtitle-service/work/expected-switch-r2.dump hash=f7254ac966c86721832cc4d6ed5c7a49383e8f12ef72dd33810992ee44373450
-[9505531ms EDITOR ] checkpoint -> /workspace/subtitle-service/work/expected-r2.dump hash=a202f8ca571a399f32b0e4a9738b5382126781fd246bc94a72502807b7a69c61
-[9505532ms EDITOR ] latency n=495 p50=1 p99=28 max=54 avg=2 over1s=0
+[43369148ms EDITOR ] checkpoint -> /workspace/subtitle-service/work/expected-switch-r2.dump hash=f7254ac966c86721832cc4d6ed5c7a49383e8f12ef72dd33810992ee44373450
+[43371684ms EDITOR ] checkpoint -> /workspace/subtitle-service/work/expected-r2.dump hash=a202f8ca571a399f32b0e4a9738b5382126781fd246bc94a72502807b7a69c61
+[43371684ms EDITOR ] latency n=495 p50=1 p99=19 max=52 avg=1 over1s=0

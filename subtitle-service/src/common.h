@@ -371,6 +371,12 @@ constexpr uint32_t MAX_ITEMS = 512;
 constexpr uint32_t MAX_VALUE = 4096;
 constexpr uint64_t NO_BATCH = 0; // cursor value meaning "nothing yet"
 
+// Identity of a terminal's receiving line.  The primary line is the original
+// service endpoint; the backup line is the optional second endpoint that is
+// held as a control-only standby until a per-terminal LINE SWITCH.
+constexpr int LINE_PRIMARY = 0;
+constexpr int LINE_BACKUP = 1;
+
 // One replacement inside a batch. Empty value means withdraw (delete).
 struct Op {
     uint32_t id = 0;

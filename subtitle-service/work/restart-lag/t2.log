@@ -1,154 +1,157 @@
-[9506235ms T2     ] CONNECTED
-[9506644ms T2     ] APPLIED seq=1 nops=32
-[9506695ms T2     ] APPLIED seq=2 nops=32
-[9506755ms T2     ] APPLIED seq=3 nops=32
-[9506808ms T2     ] APPLIED seq=4 nops=32
-[9506860ms T2     ] APPLIED seq=5 nops=32
-[9506912ms T2     ] APPLIED seq=6 nops=32
-[9506964ms T2     ] APPLIED seq=7 nops=32
-[9507016ms T2     ] APPLIED seq=8 nops=32
-[9507074ms T2     ] APPLIED seq=9 nops=32
-[9507131ms T2     ] APPLIED seq=10 nops=32
-[9507173ms T2     ] APPLIED seq=11 nops=32
-[9507225ms T2     ] APPLIED seq=12 nops=32
-[9507278ms T2     ] APPLIED seq=13 nops=32
-[9507329ms T2     ] APPLIED seq=14 nops=32
-[9507384ms T2     ] APPLIED seq=15 nops=32
-[9507433ms T2     ] APPLIED seq=16 nops=32
-[9507487ms T2     ] APPLIED seq=17 nops=32
-[9507538ms T2     ] APPLIED seq=18 nops=32
-[9507590ms T2     ] APPLIED seq=19 nops=32
-[9507642ms T2     ] APPLIED seq=20 nops=32
-[9507695ms T2     ] APPLIED seq=21 nops=32
-[9507745ms T2     ] APPLIED seq=22 nops=32
-[9507796ms T2     ] APPLIED seq=23 nops=32
-[9507851ms T2     ] APPLIED seq=24 nops=32
-[9507900ms T2     ] APPLIED seq=25 nops=32
-[9507985ms T2     ] APPLIED seq=26 nops=32
-[9508022ms T2     ] APPLIED seq=27 nops=32
-[9508246ms T2     ] APPLIED seq=28 nops=32
-[9508250ms T2     ] APPLIED seq=29 nops=32
-[9508298ms T2     ] APPLIED seq=30 nops=32
-[9508349ms T2     ] APPLIED seq=31 nops=32
-[9508401ms T2     ] APPLIED seq=32 nops=32
-[9508453ms T2     ] APPLIED seq=33 nops=32
-[9508505ms T2     ] APPLIED seq=34 nops=32
-[9508557ms T2     ] APPLIED seq=35 nops=32
-[9508609ms T2     ] APPLIED seq=36 nops=32
-[9508661ms T2     ] APPLIED seq=37 nops=32
-[9508714ms T2     ] APPLIED seq=38 nops=32
-[9508765ms T2     ] APPLIED seq=39 nops=32
-[9508818ms T2     ] APPLIED seq=40 nops=32
-[9508871ms T2     ] APPLIED seq=41 nops=32
-[9508924ms T2     ] APPLIED seq=42 nops=32
-[9508976ms T2     ] APPLIED seq=43 nops=32
-[9509029ms T2     ] APPLIED seq=44 nops=32
-[9509080ms T2     ] APPLIED seq=45 nops=32
-[9509132ms T2     ] APPLIED seq=46 nops=32
-[9509184ms T2     ] APPLIED seq=47 nops=32
-[9509236ms T2     ] APPLIED seq=48 nops=32
-[9509295ms T2     ] APPLIED seq=49 nops=32
-[9509349ms T2     ] APPLIED seq=50 nops=32
-[9509406ms T2     ] APPLIED seq=51 nops=32
-[9509461ms T2     ] APPLIED seq=52 nops=32
-[9509515ms T2     ] APPLIED seq=53 nops=32
-[9509568ms T2     ] APPLIED seq=54 nops=32
-[9509621ms T2     ] APPLIED seq=55 nops=32
-[9509674ms T2     ] APPLIED seq=56 nops=32
-[9509726ms T2     ] APPLIED seq=57 nops=32
-[9509779ms T2     ] APPLIED seq=58 nops=32
-[9509830ms T2     ] APPLIED seq=59 nops=32
-[9509882ms T2     ] APPLIED seq=60 nops=32
-[9509936ms T2     ] STOP
-[9514591ms T2     ] RESUME
-[9514615ms T2     ] RECONNECTED after resume
-[9514633ms T2     ] APPLIED seq=61 nops=32
-[9514634ms T2     ] APPLIED seq=62 nops=32
-[9514634ms T2     ] APPLIED seq=63 nops=32
-[9514634ms T2     ] APPLIED seq=64 nops=32
-[9514635ms T2     ] APPLIED seq=65 nops=32
-[9514635ms T2     ] APPLIED seq=66 nops=32
-[9514635ms T2     ] APPLIED seq=67 nops=32
-[9514635ms T2     ] APPLIED seq=68 nops=32
-[9514635ms T2     ] APPLIED seq=69 nops=32
-[9514635ms T2     ] APPLIED seq=70 nops=32
-[9514636ms T2     ] APPLIED seq=71 nops=32
-[9514636ms T2     ] APPLIED seq=72 nops=32
-[9514636ms T2     ] APPLIED seq=73 nops=32
-[9514636ms T2     ] APPLIED seq=74 nops=32
-[9514636ms T2     ] APPLIED seq=75 nops=32
-[9514636ms T2     ] APPLIED seq=76 nops=32
-[9514637ms T2     ] APPLIED seq=77 nops=32
-[9514637ms T2     ] APPLIED seq=78 nops=32
-[9514637ms T2     ] APPLIED seq=79 nops=32
-[9514637ms T2     ] APPLIED seq=80 nops=32
-[9514637ms T2     ] APPLIED seq=81 nops=32
-[9514637ms T2     ] APPLIED seq=82 nops=32
-[9514637ms T2     ] APPLIED seq=83 nops=32
-[9514638ms T2     ] APPLIED seq=84 nops=32
-[9514638ms T2     ] APPLIED seq=85 nops=32
-[9514638ms T2     ] APPLIED seq=86 nops=32
-[9514638ms T2     ] APPLIED seq=87 nops=32
-[9514638ms T2     ] APPLIED seq=88 nops=32
-[9514639ms T2     ] APPLIED seq=89 nops=32
-[9514639ms T2     ] APPLIED seq=90 nops=32
-[9514639ms T2     ] APPLIED seq=91 nops=32
-[9514639ms T2     ] APPLIED seq=92 nops=32
-[9514639ms T2     ] APPLIED seq=93 nops=32
-[9514639ms T2     ] APPLIED seq=94 nops=32
-[9514640ms T2     ] APPLIED seq=95 nops=32
-[9514640ms T2     ] APPLIED seq=96 nops=32
-[9514640ms T2     ] APPLIED seq=97 nops=32
-[9514640ms T2     ] APPLIED seq=98 nops=32
-[9514640ms T2     ] APPLIED seq=99 nops=32
-[9514640ms T2     ] APPLIED seq=100 nops=32
-[9514640ms T2     ] APPLIED seq=101 nops=32
-[9514640ms T2     ] APPLIED seq=102 nops=32
-[9514641ms T2     ] APPLIED seq=103 nops=32
-[9514641ms T2     ] APPLIED seq=104 nops=32
-[9514641ms T2     ] APPLIED seq=105 nops=32
-[9514641ms T2     ] APPLIED seq=106 nops=32
-[9514641ms T2     ] APPLIED seq=107 nops=32
-[9514641ms T2     ] APPLIED seq=108 nops=32
-[9514641ms T2     ] APPLIED seq=109 nops=32
-[9514642ms T2     ] APPLIED seq=110 nops=32
-[9514642ms T2     ] APPLIED seq=111 nops=32
-[9514642ms T2     ] APPLIED seq=112 nops=32
-[9514642ms T2     ] APPLIED seq=113 nops=32
-[9514642ms T2     ] APPLIED seq=114 nops=32
-[9514642ms T2     ] APPLIED seq=115 nops=32
-[9514642ms T2     ] APPLIED seq=116 nops=32
-[9514643ms T2     ] APPLIED seq=117 nops=32
-[9514643ms T2     ] APPLIED seq=118 nops=32
-[9514643ms T2     ] APPLIED seq=119 nops=32
-[9514643ms T2     ] APPLIED seq=120 nops=32
-[9514643ms T2     ] APPLIED seq=121 nops=32
-[9514643ms T2     ] APPLIED seq=122 nops=32
-[9514644ms T2     ] APPLIED seq=123 nops=32
-[9514644ms T2     ] APPLIED seq=124 nops=32
-[9514644ms T2     ] APPLIED seq=125 nops=32
-[9514644ms T2     ] APPLIED seq=126 nops=32
-[9514644ms T2     ] APPLIED seq=127 nops=32
-[9514644ms T2     ] APPLIED seq=128 nops=32
-[9514645ms T2     ] APPLIED seq=129 nops=32
-[9514645ms T2     ] APPLIED seq=130 nops=32
-[9514712ms T2     ] APPLIED seq=131 nops=32
-[9514763ms T2     ] APPLIED seq=132 nops=32
-[9514815ms T2     ] APPLIED seq=133 nops=32
-[9514866ms T2     ] APPLIED seq=134 nops=32
-[9514918ms T2     ] APPLIED seq=135 nops=32
-[9514970ms T2     ] APPLIED seq=136 nops=32
-[9515022ms T2     ] APPLIED seq=137 nops=32
-[9515074ms T2     ] APPLIED seq=138 nops=32
-[9515125ms T2     ] APPLIED seq=139 nops=32
-[9515177ms T2     ] APPLIED seq=140 nops=32
-[9515233ms T2     ] APPLIED seq=141 nops=32
-[9515289ms T2     ] APPLIED seq=142 nops=32
-[9515344ms T2     ] APPLIED seq=143 nops=32
-[9515399ms T2     ] APPLIED seq=144 nops=32
-[9515471ms T2     ] APPLIED seq=145 nops=32
-[9515527ms T2     ] APPLIED seq=146 nops=32
-[9515580ms T2     ] APPLIED seq=147 nops=32
-[9515633ms T2     ] APPLIED seq=148 nops=32
-[9515686ms T2     ] APPLIED seq=149 nops=32
-[9515738ms T2     ] APPLIED seq=150 nops=32
+[43293508ms T2     ] WORKER_START id=2 primary=7310 backup=0
+[43293509ms T2     ] CONNECTED line=primary port=7310
+[43293915ms T2     ] APPLIED seq=1 nops=32 line=primary
+[43293966ms T2     ] APPLIED seq=2 nops=32 line=primary
+[43294018ms T2     ] APPLIED seq=3 nops=32 line=primary
+[43294070ms T2     ] APPLIED seq=4 nops=32 line=primary
+[43294121ms T2     ] APPLIED seq=5 nops=32 line=primary
+[43294174ms T2     ] APPLIED seq=6 nops=32 line=primary
+[43294228ms T2     ] APPLIED seq=7 nops=32 line=primary
+[43294280ms T2     ] APPLIED seq=8 nops=32 line=primary
+[43294331ms T2     ] APPLIED seq=9 nops=32 line=primary
+[43294383ms T2     ] APPLIED seq=10 nops=32 line=primary
+[43294436ms T2     ] APPLIED seq=11 nops=32 line=primary
+[43294487ms T2     ] APPLIED seq=12 nops=32 line=primary
+[43294540ms T2     ] APPLIED seq=13 nops=32 line=primary
+[43294592ms T2     ] APPLIED seq=14 nops=32 line=primary
+[43294644ms T2     ] APPLIED seq=15 nops=32 line=primary
+[43294696ms T2     ] APPLIED seq=16 nops=32 line=primary
+[43294748ms T2     ] APPLIED seq=17 nops=32 line=primary
+[43294802ms T2     ] APPLIED seq=18 nops=32 line=primary
+[43294856ms T2     ] APPLIED seq=19 nops=32 line=primary
+[43294908ms T2     ] APPLIED seq=20 nops=32 line=primary
+[43294959ms T2     ] APPLIED seq=21 nops=32 line=primary
+[43295013ms T2     ] APPLIED seq=22 nops=32 line=primary
+[43295069ms T2     ] APPLIED seq=23 nops=32 line=primary
+[43295122ms T2     ] APPLIED seq=24 nops=32 line=primary
+[43295174ms T2     ] APPLIED seq=25 nops=32 line=primary
+[43295228ms T2     ] APPLIED seq=26 nops=32 line=primary
+[43295278ms T2     ] APPLIED seq=27 nops=32 line=primary
+[43295330ms T2     ] APPLIED seq=28 nops=32 line=primary
+[43295381ms T2     ] APPLIED seq=29 nops=32 line=primary
+[43295432ms T2     ] APPLIED seq=30 nops=32 line=primary
+[43295486ms T2     ] APPLIED seq=31 nops=32 line=primary
+[43295536ms T2     ] APPLIED seq=32 nops=32 line=primary
+[43295588ms T2     ] APPLIED seq=33 nops=32 line=primary
+[43295640ms T2     ] APPLIED seq=34 nops=32 line=primary
+[43295691ms T2     ] APPLIED seq=35 nops=32 line=primary
+[43295742ms T2     ] APPLIED seq=36 nops=32 line=primary
+[43295794ms T2     ] APPLIED seq=37 nops=32 line=primary
+[43295848ms T2     ] APPLIED seq=38 nops=32 line=primary
+[43295900ms T2     ] APPLIED seq=39 nops=32 line=primary
+[43295951ms T2     ] APPLIED seq=40 nops=32 line=primary
+[43296003ms T2     ] APPLIED seq=41 nops=32 line=primary
+[43296054ms T2     ] APPLIED seq=42 nops=32 line=primary
+[43296105ms T2     ] APPLIED seq=43 nops=32 line=primary
+[43296156ms T2     ] APPLIED seq=44 nops=32 line=primary
+[43296207ms T2     ] APPLIED seq=45 nops=32 line=primary
+[43296258ms T2     ] APPLIED seq=46 nops=32 line=primary
+[43296309ms T2     ] APPLIED seq=47 nops=32 line=primary
+[43296360ms T2     ] APPLIED seq=48 nops=32 line=primary
+[43296411ms T2     ] APPLIED seq=49 nops=32 line=primary
+[43296462ms T2     ] APPLIED seq=50 nops=32 line=primary
+[43296514ms T2     ] APPLIED seq=51 nops=32 line=primary
+[43296566ms T2     ] APPLIED seq=52 nops=32 line=primary
+[43296618ms T2     ] APPLIED seq=53 nops=32 line=primary
+[43296669ms T2     ] APPLIED seq=54 nops=32 line=primary
+[43296720ms T2     ] APPLIED seq=55 nops=32 line=primary
+[43296773ms T2     ] APPLIED seq=56 nops=32 line=primary
+[43296826ms T2     ] APPLIED seq=57 nops=32 line=primary
+[43296876ms T2     ] APPLIED seq=58 nops=32 line=primary
+[43296927ms T2     ] APPLIED seq=59 nops=32 line=primary
+[43296980ms T2     ] APPLIED seq=60 nops=32 line=primary
+[43297033ms T2     ] STOP
+[43297087ms T2     ] STOP data connection closed
+[43301677ms T2     ] RESUME
+[43301706ms T2     ] RESUME
+[43301706ms T2     ] CONNECTED line=primary port=7310
+[43301722ms T2     ] APPLIED seq=61 nops=32 line=primary
+[43301722ms T2     ] APPLIED seq=62 nops=32 line=primary
+[43301723ms T2     ] APPLIED seq=63 nops=32 line=primary
+[43301723ms T2     ] APPLIED seq=64 nops=32 line=primary
+[43301723ms T2     ] APPLIED seq=65 nops=32 line=primary
+[43301723ms T2     ] APPLIED seq=66 nops=32 line=primary
+[43301723ms T2     ] APPLIED seq=67 nops=32 line=primary
+[43301723ms T2     ] APPLIED seq=68 nops=32 line=primary
+[43301723ms T2     ] APPLIED seq=69 nops=32 line=primary
+[43301723ms T2     ] APPLIED seq=70 nops=32 line=primary
+[43301724ms T2     ] APPLIED seq=71 nops=32 line=primary
+[43301724ms T2     ] APPLIED seq=72 nops=32 line=primary
+[43301724ms T2     ] APPLIED seq=73 nops=32 line=primary
+[43301724ms T2     ] APPLIED seq=74 nops=32 line=primary
+[43301724ms T2     ] APPLIED seq=75 nops=32 line=primary
+[43301724ms T2     ] APPLIED seq=76 nops=32 line=primary
+[43301724ms T2     ] APPLIED seq=77 nops=32 line=primary
+[43301724ms T2     ] APPLIED seq=78 nops=32 line=primary
+[43301724ms T2     ] APPLIED seq=79 nops=32 line=primary
+[43301724ms T2     ] APPLIED seq=80 nops=32 line=primary
+[43301725ms T2     ] APPLIED seq=81 nops=32 line=primary
+[43301725ms T2     ] APPLIED seq=82 nops=32 line=primary
+[43301725ms T2     ] APPLIED seq=83 nops=32 line=primary
+[43301725ms T2     ] APPLIED seq=84 nops=32 line=primary
+[43301725ms T2     ] APPLIED seq=85 nops=32 line=primary
+[43301725ms T2     ] APPLIED seq=86 nops=32 line=primary
+[43301725ms T2     ] APPLIED seq=87 nops=32 line=primary
+[43301725ms T2     ] APPLIED seq=88 nops=32 line=primary
+[43301725ms T2     ] APPLIED seq=89 nops=32 line=primary
+[43301726ms T2     ] APPLIED seq=90 nops=32 line=primary
+[43301726ms T2     ] APPLIED seq=91 nops=32 line=primary
+[43301726ms T2     ] APPLIED seq=92 nops=32 line=primary
+[43301726ms T2     ] APPLIED seq=93 nops=32 line=primary
+[43301726ms T2     ] APPLIED seq=94 nops=32 line=primary
+[43301726ms T2     ] APPLIED seq=95 nops=32 line=primary
+[43301726ms T2     ] APPLIED seq=96 nops=32 line=primary
+[43301726ms T2     ] APPLIED seq=97 nops=32 line=primary
+[43301726ms T2     ] APPLIED seq=98 nops=32 line=primary
+[43301726ms T2     ] APPLIED seq=99 nops=32 line=primary
+[43301727ms T2     ] APPLIED seq=100 nops=32 line=primary
+[43301727ms T2     ] APPLIED seq=101 nops=32 line=primary
+[43301727ms T2     ] APPLIED seq=102 nops=32 line=primary
+[43301727ms T2     ] APPLIED seq=103 nops=32 line=primary
+[43301727ms T2     ] APPLIED seq=104 nops=32 line=primary
+[43301727ms T2     ] APPLIED seq=105 nops=32 line=primary
+[43301727ms T2     ] APPLIED seq=106 nops=32 line=primary
+[43301727ms T2     ] APPLIED seq=107 nops=32 line=primary
+[43301727ms T2     ] APPLIED seq=108 nops=32 line=primary
+[43301727ms T2     ] APPLIED seq=109 nops=32 line=primary
+[43301728ms T2     ] APPLIED seq=110 nops=32 line=primary
+[43301728ms T2     ] APPLIED seq=111 nops=32 line=primary
+[43301728ms T2     ] APPLIED seq=112 nops=32 line=primary
+[43301728ms T2     ] APPLIED seq=113 nops=32 line=primary
+[43301728ms T2     ] APPLIED seq=114 nops=32 line=primary
+[43301728ms T2     ] APPLIED seq=115 nops=32 line=primary
+[43301728ms T2     ] APPLIED seq=116 nops=32 line=primary
+[43301728ms T2     ] APPLIED seq=117 nops=32 line=primary
+[43301728ms T2     ] APPLIED seq=118 nops=32 line=primary
+[43301728ms T2     ] APPLIED seq=119 nops=32 line=primary
+[43301729ms T2     ] APPLIED seq=120 nops=32 line=primary
+[43301729ms T2     ] APPLIED seq=121 nops=32 line=primary
+[43301729ms T2     ] APPLIED seq=122 nops=32 line=primary
+[43301729ms T2     ] APPLIED seq=123 nops=32 line=primary
+[43301729ms T2     ] APPLIED seq=124 nops=32 line=primary
+[43301729ms T2     ] APPLIED seq=125 nops=32 line=primary
+[43301729ms T2     ] APPLIED seq=126 nops=32 line=primary
+[43301729ms T2     ] APPLIED seq=127 nops=32 line=primary
+[43301729ms T2     ] APPLIED seq=128 nops=32 line=primary
+[43301730ms T2     ] APPLIED seq=129 nops=32 line=primary
+[43301730ms T2     ] APPLIED seq=130 nops=32 line=primary
+[43301800ms T2     ] APPLIED seq=131 nops=32 line=primary
+[43301851ms T2     ] APPLIED seq=132 nops=32 line=primary
+[43301904ms T2     ] APPLIED seq=133 nops=32 line=primary
+[43301961ms T2     ] APPLIED seq=134 nops=32 line=primary
+[43302008ms T2     ] APPLIED seq=135 nops=32 line=primary
+[43302060ms T2     ] APPLIED seq=136 nops=32 line=primary
+[43302111ms T2     ] APPLIED seq=137 nops=32 line=primary
+[43302164ms T2     ] APPLIED seq=138 nops=32 line=primary
+[43302218ms T2     ] APPLIED seq=139 nops=32 line=primary
+[43302270ms T2     ] APPLIED seq=140 nops=32 line=primary
+[43302322ms T2     ] APPLIED seq=141 nops=32 line=primary
+[43302373ms T2     ] APPLIED seq=142 nops=32 line=primary
+[43302426ms T2     ] APPLIED seq=143 nops=32 line=primary
+[43302477ms T2     ] APPLIED seq=144 nops=32 line=primary
+[43302529ms T2     ] APPLIED seq=145 nops=32 line=primary
+[43302581ms T2     ] APPLIED seq=146 nops=32 line=primary
+[43302634ms T2     ] APPLIED seq=147 nops=32 line=primary
+[43302686ms T2     ] APPLIED seq=148 nops=32 line=primary
+[43302738ms T2     ] APPLIED seq=149 nops=32 line=primary
+[43302789ms T2     ] APPLIED seq=150 nops=32 line=primary

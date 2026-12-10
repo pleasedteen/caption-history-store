@@ -39,6 +39,28 @@ static int request(uint16_t port, const std::string &line,
     return -1;
 }
 
+// METRICS is a raw text block ("key value" lines terminated by END), not the
+// header+LEN framing used by binary responses; read it line by line.
+static int metrics_dump(uint16_t port) {
+    for (int attempt = 0; attempt < 100; ++attempt) {
+        int fd = tcp_connect(port);
+        if (fd < 0) { sleep_ms(50); continue; }
+        Conn c(fd);
+        if (!c.put_line("METRICS")) { c.close(); sleep_ms(50); continue; }
+        std::string all, line;
+        bool got_end = false;
+        for (;;) {
+            if (!c.get_line(line)) break;
+            all += line; all += '\n';
+            if (line == "END") { got_end = true; break; }
+        }
+        c.close();
+        if (got_end) { fputs(all.c_str(), stdout); return 0; }
+        sleep_ms(50);
+    }
+    return 1;
+}
+
 static int64_t dir_size(const std::string &dir) {
     int64_t total = 0;
     auto walk = [&](auto &self, const std::string &p) -> void {
@@ -64,10 +86,15 @@ int main(int argc, char **argv) {
     if (argc < 3) {
         fprintf(stderr,
                 "usage: tool metrics|state PORT | dirsize DIR |"
-                " ctrl PORT CMD... | wait-cursor PORT TERM SEQ TIMEOUT\n");
+                " ctrl PORT CMD... | wait-cursor PORT TERM SEQ TIMEOUT |"
+                " rebuild PORT TERM | switch-line PORT TERM [backup|primary]\n");
         return 2;
     }
     std::string cmd = argv[1];
+    if (cmd == "metrics") {
+        uint16_t port = (uint16_t)atoi(argv[2]);
+        return metrics_dump(port);
+    }
     if (cmd == "metrics" || cmd == "state") {
         uint16_t port = (uint16_t)atoi(argv[2]);
         std::string head, body;
@@ -83,6 +110,18 @@ int main(int argc, char **argv) {
         uint32_t term = (uint32_t)atoi(argv[3]);
         std::string head;
         if (request(port, "REBUILD TERM " + std::to_string(term),
+                    nullptr, &head) != 0) return 1;
+        puts(head.c_str());
+        return head.rfind("OK", 0) == 0 ? 0 : 1;
+    }
+    if (cmd == "switch-line") {
+        uint16_t port = (uint16_t)atoi(argv[2]);
+        uint32_t term = (uint32_t)atoi(argv[3]);
+        std::string line = "backup";
+        if (argc >= 5) line = argv[4];
+        std::string head;
+        if (request(port, "LINE SWITCH TERM " + std::to_string(term) +
+                              " LINE " + line,
                     nullptr, &head) != 0) return 1;
         puts(head.c_str());
         return head.rfind("OK", 0) == 0 ? 0 : 1;

@@ -23,32 +23,86 @@ namespace sub {
 struct Terminal {
     uint32_t id;
     uint16_t svc_port, ctrl_port;
+    uint16_t backup_port = 0;      // optional backup receiving line endpoint
     int snap_pace_ms = 0;          // per-64KiB download pacing delay
     std::string events_path;
 
     std::mutex mu;
-    std::condition_variable switch_cv;
+    std::condition_variable switch_cv;   // snapshot switch (existing evidence)
+    std::mutex line_mu;
+    std::condition_variable line_cv;     // data-line handoff completion
     std::vector<std::string> board{MAX_ITEMS};
     uint64_t cursor = NO_BATCH;
     uint64_t applied = 0;          // number of applied batches this run
     uint64_t switch_count = 0;
+    uint64_t line_switch_count = 0;
     bool pending = false;          // snapshot mode
     uint64_t snap_seq = NO_BATCH;
     std::atomic<bool> stopped{false};
+    std::atomic<bool> stalled{false};  // ctrl STALL: keep conn, stop polling
     std::atomic<bool> running{true};
+    // Data-line handoff state. 0=primary, 1=backup. want_line is the requested
+    // line; active_line is what the worker currently has an open data conn on.
+    std::atomic<int> want_line{0};
+    std::atomic<int> active_line{0};
+    std::atomic<bool> switch_inflight{false}; // a requested handoff not yet landed
+    std::atomic<int> data_fd{-1};      // worker's current data socket fd
+    std::atomic<int64_t> backup_beat_ms{0};
+    std::atomic<uint64_t> backup_beats{0};
     std::ofstream evlog;
+    std::mutex ev_mu;   // serializes evlog writes across worker/backup/ctrl threads
+
+    static const char *line_name(int l) { return l == 1 ? "backup" : "primary"; }
+
+    uint64_t cursor_now() {
+        std::lock_guard<std::mutex> lk(mu);
+        return cursor;
+    }
 
     void event(const std::string &s) {
-        if (evlog.is_open()) { evlog << s << "\n"; evlog.flush(); }
+        // The worker, the backup standby thread and the control thread all
+        // emit events; serialize the file append so lines never interleave.
+        {
+            std::lock_guard<std::mutex> lk(ev_mu);
+            if (evlog.is_open()) { evlog << s << "\n"; evlog.flush(); }
+        }
         logf(("T" + std::to_string(id)).c_str(), "%s", s.c_str());
     }
 
-    Conn connect_forever() {
+    Conn connect_forever(uint16_t port) {
         for (;;) {
-            int fd = tcp_connect(svc_port);
+            int fd = tcp_connect(port);
             if (fd >= 0) return Conn(fd);
             sleep_ms(50);
         }
+    }
+    Conn connect_forever() { return connect_forever(svc_port); }
+
+    // Request a data-line swap.  The actual board/cursor loop owns the socket
+    // and performs the handoff, so all board mutation stays on the worker.
+    // Shutting the current fd down forcibly unblocks a worker stuck in a read
+    // on a line that is alive at TCP level but no longer delivers.  Repeated
+    // directives for the same pending swap are coalesced so a late heartbeat
+    // cannot shut down the freshly opened target socket.
+    void request_switch(int line, const std::string &source) {
+        if (line != 0 && line != 1) line = 1;
+        if (active_line.load() == line && want_line.load() == line) {
+            event("SWITCH no-op line=" + std::string(line_name(line)) +
+                  " source=" + source);
+            return;
+        }
+        bool expected = false;
+        if (!switch_inflight.compare_exchange_strong(expected, true)) {
+            event("SWITCH coalesced target=" + std::string(line_name(line)) +
+                  " source=" + source + " (handoff already pending)");
+            return;
+        }
+        uint64_t cur = cursor_now();
+        want_line.store(line);
+        event("SWITCH_REQUESTED target=" + std::string(line_name(line)) +
+              " source=" + source + " cursor=" + std::to_string(cur));
+        int fd = data_fd.load();
+        if (fd >= 0) ::shutdown(fd, SHUT_RDWR);
     }
 
     // ------------------------------------------------ snapshot download
@@ -95,33 +149,74 @@ struct Terminal {
 
     // ------------------------------------------------ main data loop
     void worker() {
-        Conn c = connect_forever();
-        event("CONNECTED");
+        event("WORKER_START id=" + std::to_string(id) +
+              " primary=" + std::to_string(svc_port) +
+              " backup=" + std::to_string(backup_port));
+        Conn c;
+        bool have = false;
         bool was_stopped = false;
         while (running) {
+            // ---- explicit STOP via control port: close the data conn ----
             if (stopped.load()) {
-                if (!was_stopped) {
-                    // Drop any in-flight POLL without holding mu so the
-                    // control thread can always flip us back to running.
-                    c.close();
-                    was_stopped = true;
-                }
+                if (have) { c.close(); have = false; data_fd.store(-1); }
+                if (!was_stopped) { event("STOP data connection closed"); }
+                was_stopped = true;
                 sleep_ms(30);
                 continue;
             }
             if (was_stopped) {
-                // Fresh, protocol-clean connection on resume.
-                c = connect_forever();
                 was_stopped = false;
-                event("RECONNECTED after resume");
+                event("RESUME");
+            }
+
+            int target = want_line.load();
+            if (target == LINE_BACKUP && !backup_port) {
+                // No backup endpoint configured: refuse to leave the primary.
+                want_line.store(LINE_PRIMARY);
+                target = LINE_PRIMARY;
+            }
+            // ---- STALL: process and sockets stay up, but no polling ----
+            if (stalled.load() && target == active_line.load() && have) {
+                sleep_ms(30);
                 continue;
             }
+
+            // ---- central connection ownership / line handoff ----
+            if (!have || target != active_line.load()) {
+                bool changing = have && target != active_line.load();
+                if (have) { c.close(); have = false; data_fd.store(-1); }
+                uint16_t port = (target == LINE_BACKUP) ? backup_port : svc_port;
+                c = connect_forever(port);
+                have = true;
+                data_fd.store(c.fd);
+                int old = active_line.exchange(target);
+                if (changing || old != target) {
+                    ++line_switch_count;
+                    event(std::string(target == LINE_BACKUP
+                                          ? "LINE_SWITCH_DONE line=backup"
+                                          : "LINE_SWITCH_DONE line=primary") +
+                          " port=" + std::to_string(port) +
+                          " cursor=" + std::to_string(cursor_now()));
+                } else {
+                    event("CONNECTED line=" + std::string(line_name(target)) +
+                          " port=" + std::to_string(port));
+                }
+                // The worker now owns a live connection on the target line;
+                // any coalesced switch request is complete.
+                switch_inflight.store(false);
+                { std::lock_guard<std::mutex> lk(line_mu); }
+                line_cv.notify_all();
+                continue;  // poll immediately on the fresh connection
+            }
+
             if (pending) {
                 if (!c.put_line("SNAP TERM " + std::to_string(id))) {
-                    c.close(); c = connect_forever(); continue;
+                    c.close(); have = false; data_fd.store(-1); continue;
                 }
                 std::string line;
-                if (!c.get_line(line)) { c.close(); c = connect_forever(); continue; }
+                if (!c.get_line(line)) {
+                    c.close(); have = false; data_fd.store(-1); continue;
+                }
                 auto h = tokenize(line);
                 if (h.size() >= 2 && h[0] == "OK" && h[1] == "SNAP") {
                     uint64_t seq = 0, len = 0;
@@ -142,12 +237,14 @@ struct Terminal {
             }
 
             if (!c.put_line("POLL TERM " + std::to_string(id) +
-                            " CURSOR " + std::to_string(cursor) +
+                            " CURSOR " + std::to_string(cursor_now()) +
                             " MAX " + std::to_string(16ull << 20))) {
-                c.close(); c = connect_forever(); continue;
+                c.close(); have = false; data_fd.store(-1); continue;
             }
             std::string line;
-            if (!c.get_line(line)) { c.close(); c = connect_forever(); continue; }
+            if (!c.get_line(line)) {
+                c.close(); have = false; data_fd.store(-1); continue;
+            }
             auto h = tokenize(line);
             if (h.empty() || h[0] != "OK") { sleep_ms(30); continue; }
 
@@ -168,64 +265,111 @@ struct Terminal {
             if (len) {
                 body.resize((size_t)len);
                 if (!c.get_bytes(&body[0], (size_t)len)) {
-                    c.close(); c = connect_forever(); continue;
+                    c.close(); have = false; data_fd.store(-1); continue;
                 }
             }
-            size_t o = 0; uint64_t last = cursor;
+            size_t o = 0;
+            uint64_t start_cursor = cursor_now();
+            uint64_t last = start_cursor;
             bool frame_error = false;
-            std::unique_lock<std::mutex> lk(mu);
-            for (uint64_t i = 0; i < n; ++i) {
-                Batch b;
-                if (!Batch::decode(body, o, b)) {
-                    event("ERROR bad batch frame, resyncing");
-                    frame_error = true; break;
+            {
+                // Apply under the board lock; release it BEFORE the synchronous
+                // ACK round trip so control/DUMP/switch observers never wait on
+                // a high-RTT line.
+                std::lock_guard<std::mutex> lk(mu);
+                for (uint64_t i = 0; i < n; ++i) {
+                    Batch b;
+                    if (!Batch::decode(body, o, b)) {
+                        event("ERROR bad batch frame, resyncing");
+                        frame_error = true; break;
+                    }
+                    // Idempotent: a batch the service re-sends because its ACK
+                    // was in flight is skipped, not treated as an ordering error.
+                    if (b.seq <= cursor) {
+                        last = std::max(last, b.seq);
+                        continue;
+                    }
+                    if (b.seq != last + 1) {
+                        // A true hole in publication order: resync from cursor.
+                        event("ERROR SEQ_GAP expected=" +
+                              std::to_string(last + 1) +
+                              " got=" + std::to_string(b.seq) +
+                              " resyncing");
+                        frame_error = true; break;
+                    }
+                    for (const Op &op : b.ops) board[op.id] = op.value;
+                    last = b.seq;
+                    ++applied;
+                    event("APPLIED seq=" + std::to_string(b.seq) +
+                          " nops=" + std::to_string(b.ops.size()) +
+                          " line=" + line_name(active_line.load()));
                 }
-                // Idempotent: a batch the service re-sends because its ACK
-                // was in flight is skipped, not treated as an ordering error.
-                if (b.seq <= cursor) {
-                    last = std::max(last, b.seq);
-                    continue;
-                }
-                if (b.seq != last + 1) {
-                    // A true hole in publication order: resync from cursor.
-                    event("ERROR SEQ_GAP expected=" +
-                          std::to_string(last + 1) +
-                          " got=" + std::to_string(b.seq) +
-                          " resyncing");
-                    frame_error = true; break;
-                }
-                for (const Op &op : b.ops) board[op.id] = op.value;
-                last = b.seq;
-                ++applied;
-                event("APPLIED seq=" + std::to_string(b.seq) +
-                      " nops=" + std::to_string(b.ops.size()));
+                if (!frame_error && last != cursor) cursor = last;
             }
             if (frame_error) {
                 // Never ACK a partial/misaligned frame; drop the connection
                 // and re-poll from the still-persisted cursor.
-                lk.unlock();
-                c.close(); c = connect_forever();
+                c.close(); have = false; data_fd.store(-1);
                 continue;
             }
-            if (last != cursor) {
-                cursor = last;
+            // ACK only when this poll advanced the local cursor; the ACK is
+            // synchronous on the active data line so the service durably
+            // records the position before the next poll.
+            if (last > start_cursor) {
                 if (!c.put_line("ACK TERM " + std::to_string(id) +
-                                " CURSOR " + std::to_string(cursor))) {
-                    lk.unlock();
-                    c.close(); c = connect_forever(); continue;
+                                " CURSOR " + std::to_string(last))) {
+                    c.close(); have = false; data_fd.store(-1); continue;
                 }
-                // Synchronous acknowledgement: do not start another POLL
-                // until the service has durably recorded this cursor.
                 std::string ack_reply;
                 if (!c.get_line(ack_reply) ||
                     ack_reply.rfind("OK", 0) != 0) {
-                    lk.unlock();
-                    c.close(); c = connect_forever(); continue;
+                    c.close(); have = false; data_fd.store(-1); continue;
                 }
             }
         }
-        c.close();
+        if (have) c.close();
         event("EXIT");
+    }
+
+    // ------------------------------------------------ backup standby line
+    // Owns a separate long-lived connection to the backup endpoint.  It only
+    // exchanges tiny BACKUP HELLO/OK frames: no subtitle body ever flows on
+    // the standby line.  The SWITCH flag carried by a reply is the public
+    // service-side approval of a per-terminal line swap; the worker performs
+    // the actual data-plane handoff.
+    void backup_loop() {
+        if (!backup_port) return;
+        Conn hc = connect_forever(backup_port);
+        event("BACKUP_STANDBY connected port=" + std::to_string(backup_port) +
+              " (control-only, no subtitle bodies)");
+        while (running.load()) {
+            if (!hc.put_line("BACKUP HELLO TERM " + std::to_string(id) +
+                             " CURSOR " + std::to_string(cursor_now()))) {
+                hc.close();
+                hc = connect_forever(backup_port);
+                continue;
+            }
+            std::string line;
+            if (!hc.get_line(line)) {
+                hc.close();
+                hc = connect_forever(backup_port);
+                continue;
+            }
+            auto h = tokenize(line);
+            if (h.size() >= 2 && h[0] == "OK" && h[1] == "BACKUP") {
+                backup_beat_ms.store(now_ms());
+                backup_beats.fetch_add(1);
+                uint64_t sw = 0;
+                hdr_get_u64(h, "SWITCH", sw);
+                if (sw != 0 && active_line.load() != LINE_BACKUP)
+                    request_switch(LINE_BACKUP, "service-backup-directive");
+            } else {
+                sleep_ms(50);
+            }
+            sleep_ms(80);
+        }
+        hc.close();
+        event("BACKUP_LOOP_EXIT");
     }
 
     // ------------------------------------------------ control port
@@ -251,10 +395,22 @@ struct Terminal {
             if (h.empty()) break;
             if (h[0] == "STATE") {
                 std::lock_guard<std::mutex> lk(mu);
+                int64_t beat_age = backup_beat_ms.load()
+                                       ? now_ms() - backup_beat_ms.load() : -1;
                 c.put_line("OK ID " + std::to_string(id) +
                            " CURSOR " + std::to_string(cursor) +
                            " PENDING " + (pending ? "1" : "0") +
                            " STOPPED " + (stopped.load() ? "1" : "0") +
+                           " STALLED " + (stalled.load() ? "1" : "0") +
+                           " LINE " + line_name(active_line.load()) +
+                           " WANT " + line_name(want_line.load()) +
+                           " LINE_SWITCHES " +
+                           std::to_string(line_switch_count) +
+                           " BACKUP_PORT " + std::to_string(backup_port) +
+                           " BACKUP_BEAT_AGE_MS " +
+                           std::to_string(beat_age) +
+                           " BACKUP_BEATS " +
+                           std::to_string(backup_beats.load()) +
                            " APPLIED " + std::to_string(applied) +
                            " SWITCHES " + std::to_string(switch_count) +
                            " HASH " + board_hash(board));
@@ -278,6 +434,31 @@ struct Terminal {
             } else if (h[0] == "RESUME") {
                 if (stopped.exchange(false)) event("RESUME");
                 c.put_line("OK RESUMED");
+            } else if (h[0] == "STALL") {
+                // Online but stop reading: the data socket is deliberately
+                // left open (unlike STOP, which closes it).
+                if (!stalled.exchange(true)) event("STALL");
+                c.put_line("OK STALLED");
+            } else if (h[0] == "UNSTALL") {
+                if (stalled.exchange(false)) event("UNSTALL");
+                c.put_line("OK UNSTALLED");
+            } else if (h[0] == "SWITCH_LINE" || h[0] == "SWITCH") {
+                int target = 1;  // default: backup
+                if (h.size() >= 2 && h[1] == "primary") target = 0;
+                else if (h.size() >= 2 && h[1] == "backup") target = 1;
+                request_switch(target, "ctrl");
+                bool landed = false;
+                {
+                    std::unique_lock<std::mutex> lk(line_mu);
+                    landed = line_cv.wait_for(
+                        lk, std::chrono::seconds(5),
+                        [&] { return active_line.load() == target; });
+                }
+                uint64_t cur = cursor_now();
+                c.put_line(std::string("OK SWITCHED LINE ") +
+                           line_name(target) + " CURSOR " +
+                           std::to_string(cur) +
+                           (landed ? " LANDED 1" : " LANDED 0"));
             } else if (h[0] == "EVENTS") {
                 std::string data;
                 read_file(events_path, data);
@@ -315,6 +496,8 @@ int main(int argc, char **argv) {
         if (arg == "--id" && i + 1 < argc) t.id = (uint32_t)atoi(argv[++i]);
         else if (arg == "--port" && i + 1 < argc)
             t.svc_port = (uint16_t)atoi(argv[++i]);
+        else if (arg == "--backup-port" && i + 1 < argc)
+            t.backup_port = (uint16_t)atoi(argv[++i]);
         else if (arg == "--ctrl" && i + 1 < argc)
             t.ctrl_port = (uint16_t)atoi(argv[++i]);
         else if (arg == "--snap-pace" && i + 1 < argc)
@@ -325,11 +508,13 @@ int main(int argc, char **argv) {
     if (!t.id || !t.svc_port || !t.ctrl_port) {
         fprintf(stderr,
                 "usage: terminal --id T --port P --ctrl C "
-                "[--snap-pace MS] [--events PATH]\n");
+                "[--backup-port B] [--snap-pace MS] [--events PATH]\n");
         return 2;
     }
     t.evlog.open(t.events_path, std::ios::out | std::ios::trunc);
     std::thread(&sub::Terminal::worker, &t).detach();
+    if (t.backup_port)
+        std::thread(&sub::Terminal::backup_loop, &t).detach();
     t.ctrl_loop();
     return 0;
 }

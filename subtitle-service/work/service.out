@@ -1,5 +1,5 @@
-[9504669ms SERVICE] loaded snapshot at batch 465 (512 slots)
-[9504674ms SERVICE] wal replay: 16 batches, tip=465
-[9504674ms SERVICE] restored term 1 cursor=481 mode=NORMAL snap=0
-[9504674ms SERVICE] restored term 2 cursor=481 mode=NORMAL snap=465
-[9504675ms SERVICE] listening on 127.0.0.1:7100, dir=/workspace/subtitle-service/work/data-r2
+[43370835ms SERVICE] loaded snapshot at batch 465 (512 slots)
+[43370841ms SERVICE] wal replay: 16 batches, tip=465
+[43370842ms SERVICE] restored term 1 cursor=481 mode=NORMAL snap=0
+[43370842ms SERVICE] restored term 2 cursor=481 mode=NORMAL snap=465
+[43370842ms SERVICE] primary line listening on 127.0.0.1:7100, dir=/workspace/subtitle-service/work/data-r2

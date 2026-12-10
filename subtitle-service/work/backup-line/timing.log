@@ -1,0 +1,9 @@
+  [t+273ms] service up (pid 19108, primary 7400 backup 7401)
+  [t+288ms] three line proxies up (RTT 120ms)
+  [t+298ms] both terminals up (T1 pid 19148 via P1, T2 pid 19149 via P2; backup via PB)
+  [t+304ms] watchdog up
+  [t+2825ms] warm-up 24 batches synced
+  [t+2854ms] T2 primary proxy P2 FROZEN (TCP legs kept open)
+  [t+7748ms] burst of 64 batches done in 3349ms; tip=88
+  [t+8957ms] switch (watchdog) initiated -> T2 displayed tail 88 in 443ms (limit 2000)
+  [t+10245ms] post-switch 16 batches delivered; both cursors at 104
