@@ -66,16 +66,7 @@ struct Editor {
     }
 
     void put_batch(uint32_t n, uint32_t vlen) {
-        Batch b;
-        uint64_t bid = next_seq;
-        for (uint32_t k = 0; k < n; ++k) {
-            uint32_t id = (uint32_t)((bid * 7 + k) % MAX_ITEMS);
-            Op op; op.id = id; op.value.resize(vlen);
-            Rng r(seed ^ (bid * 1000003ULL) ^ (k * 7919ULL) ^
-                  0x51EDULL);
-            r.fill(&op.value[0], vlen);
-            b.ops.push_back(std::move(op));
-        }
+        Batch b = make_batch(next_seq, 0, n, vlen, seed);
         if (!send_batch(std::move(b))) {
             logf("EDITOR", "FATAL write failed at batch %llu",
                  (unsigned long long)next_seq);
@@ -84,14 +75,8 @@ struct Editor {
     }
 
     void demo_batch() {
-        Batch b;
         // Mixed batch proving replacement + withdrawal on one trajectory.
-        for (uint32_t k = 500; k < 508; ++k) {
-            Op op; op.id = k; op.value = "demo-line-" + std::to_string(k);
-            b.ops.push_back(std::move(op));
-        }
-        Op del; del.id = 503; del.value.clear(); // withdraw this slot
-        b.ops.push_back(std::move(del));
+        Batch b = make_demo_batch(next_seq, 0);
         if (!send_batch(std::move(b))) _exit(1);
     }
 
@@ -143,6 +128,8 @@ int main(int argc, char **argv) {
         std::string a = argv[i];
         if (a == "--port" && i + 1 < argc) e.port = (uint16_t)atoi(argv[++i]);
         if (a == "--seed" && i + 1 < argc) e.seed = strtoull(argv[++i], 0, 0);
+        if (a == "--start" && i + 1 < argc)
+            e.next_seq = strtoull(argv[++i], nullptr, 10);
     }
     if (!e.port) {
         fprintf(stderr, "usage: editor --port P [--seed S]\n");

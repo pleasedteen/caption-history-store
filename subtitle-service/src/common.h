@@ -467,4 +467,39 @@ inline std::string board_hash(
     return Sha256::hex(d);
 }
 
+// Deterministic editing trajectory shared by the editor, the seed tool and
+// the reference-board builder, so all three agree byte for byte.
+//   batch seq:  n ops, slot id = (seq*7 + k) % MAX_ITEMS
+//   value bytes: xorshift(seed ^ seq*1000003 ^ k*7919 ^ 0x51ED)
+inline Batch make_batch(uint64_t seq, int64_t ts_ms, uint32_t n,
+                        uint32_t vlen, uint64_t seed) {
+    Batch b;
+    b.seq = seq;
+    b.ts_ms = ts_ms;
+    b.ops.reserve(n);
+    for (uint32_t k = 0; k < n; ++k) {
+        Op op;
+        op.id = (uint32_t)((seq * 7 + k) % MAX_ITEMS);
+        op.value.resize(vlen);
+        Rng r(seed ^ (seq * 1000003ULL) ^ (k * 7919ULL) ^ 0x51EDULL);
+        if (vlen) r.fill(&op.value[0], vlen);
+        b.ops.push_back(std::move(op));
+    }
+    return b;
+}
+
+// The DEMO batch used to prove replacement + withdrawal on one trajectory.
+inline Batch make_demo_batch(uint64_t seq, int64_t ts_ms) {
+    Batch b;
+    b.seq = seq;
+    b.ts_ms = ts_ms;
+    for (uint32_t k = 500; k < 508; ++k) {
+        Op op; op.id = k; op.value = "demo-line-" + std::to_string(k);
+        b.ops.push_back(std::move(op));
+    }
+    Op del; del.id = 503; del.value.clear(); // withdraw this slot
+    b.ops.push_back(std::move(del));
+    return b;
+}
+
 } // namespace sub

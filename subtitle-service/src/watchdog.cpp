@@ -29,19 +29,22 @@ struct Watch {
     std::atomic<int> stdin_approve{0}; // duty-officer approval via stdin
 
     using Map = std::map<std::string, long long>;
+    std::map<std::string, std::string> strs;   // raw (e.g. history_ranges)
     bool sample(Map &m) {
         int fd = tcp_connect(port);
         if (fd < 0) return false;
         Conn c(fd);
         if (!c.put_line("METRICS")) { c.close(); return false; }
-        m.clear();
+        m.clear(); strs.clear();
         for (;;) {
             std::string line;
             if (!c.get_line(line)) return false;
             if (line == "END") break;
             auto t = tokenize(line);
-            if (t.size() == 2)
+            if (t.size() == 2) {
                 try { m[t[0]] = std::stoll(t[1]); } catch (...) {}
+                strs[t[0]] = t[1];
+            }
         }
         c.close();
         return true;
@@ -65,6 +68,16 @@ struct Watch {
                              ? m.at("write_rate_bytes_s") : 0;
         long long retained = m.count("retained_bytes")
                                  ? m.at("retained_bytes") : 0;
+        // Public history-gap observations: the retained library is missing a
+        // contiguous range in the middle, so a reader parks at the hole no
+        // matter how hard the editor is publishing.
+        long long miss = m.count("history_missing") ? m.at("history_missing") : 0;
+        long long miss_first = m.count("history_missing_first")
+                                   ? m.at("history_missing_first") : 0;
+        std::string ranges = strs.count("history_ranges")
+                                 ? strs.at("history_ranges") : "?";
+        std::string miss_ranges = strs.count("history_missing_ranges")
+                                      ? strs.at("history_missing_ranges") : "?";
         const long long RATE_HIGH = 512 * 1024;       // >0.5 MiB/s = heavy edits
         const long long AGE_FRESH = 1500;             // poll newer than 1.5 s
         const int FLAT_NEED = 3;                       // 3 samples, no move
@@ -72,6 +85,9 @@ struct Watch {
         bool all_fresh = true;
         std::string stuck_id;
         long long stuck_age = 0, stuck_lag = 0, stuck_flat = 0;
+        // Fresh-polling reader that cannot advance because of a middle hole.
+        std::string parked_id;
+        long long parked_age = 0, parked_lag = 0, parked_cursor = 0;
         for (int i = 1; i <= 2; ++i) {
             std::string p = "term" + std::to_string(i) + "_";
             long long cur = m.count(p + "cursor") ? m.at(p + "cursor") : 0;
@@ -82,6 +98,10 @@ struct Watch {
             bool behind = mode == 0 && cur < tip;
             if (!behind) both_behind = false;
             if (age >= AGE_FRESH) all_fresh = false;
+            if (behind && age >= 0 && age < AGE_FRESH) {
+                parked_id = std::to_string(i);
+                parked_age = age; parked_lag = lag; parked_cursor = cur;
+            }
             // Online-but-stopped: age grows, cursor never advances.
             if (cur == h[i].last_cursor) h[i].flat_ticks++;
             else h[i].flat_ticks = 0;
@@ -93,7 +113,29 @@ struct Watch {
             }
         }
 
-        if (!stuck_id.empty()) {
+        // A fresh-polling reader that still sits behind tip while the library
+        // reports a middle hole is blocked by missing history, not by load.
+        bool gap_blocking = miss > 0 && !parked_id.empty();
+
+        if (gap_blocking) {
+            record("t=" + std::to_string(t) + " DIAGNOSIS=HISTORY_GAP term=" +
+                   parked_id +
+                   " | observations: history_missing=" + std::to_string(miss) +
+                   " history_missing_first=" + std::to_string(miss_first) +
+                   " history_ranges=" + ranges +
+                   " history_missing_ranges=" + miss_ranges +
+                   " term" + parked_id + "_cursor=" +
+                   std::to_string(parked_cursor) +
+                   " term" + parked_id + "_last_poll_age_ms=" +
+                   std::to_string(parked_age) +
+                   " (<" + std::to_string(AGE_FRESH) +
+                   " => still polling, so not stopped)" +
+                   " term" + parked_id + "_lag_bytes=" +
+                   std::to_string(parked_lag) +
+                   " write_rate_bytes_s=" + std::to_string(rate) +
+                   " tip_seq=" + std::to_string(tip) +
+                   " => library missing batches, reader parked at the hole");
+        } else if (!stuck_id.empty()) {
             // A stale, motionless reader holds history regardless of the
             // current edit rate; name the terminal and quote every metric
             // the verdict rests on.

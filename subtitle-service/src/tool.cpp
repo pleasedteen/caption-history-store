@@ -68,15 +68,61 @@ int main(int argc, char **argv) {
         return 2;
     }
     std::string cmd = argv[1];
-    if (cmd == "metrics" || cmd == "state") {
+    if (cmd == "metrics") {
+        // METRICS has no header line: the reply is the key/value block itself,
+        // terminated by END.
         uint16_t port = (uint16_t)atoi(argv[2]);
-        std::string head, body;
-        if (request(port, cmd == "metrics" ? "METRICS" : "STATE",
-                    cmd == "metrics" ? &body : nullptr, &head) != 0)
-            return 1;
-        if (cmd == "metrics") fputs(body.c_str(), stdout);
-        else puts(head.c_str());
+        int fd = tcp_connect(port);
+        if (fd < 0) return 1;
+        Conn c(fd);
+        if (!c.put_line("METRICS")) return 1;
+        for (;;) {
+            std::string line;
+            if (!c.get_line(line)) break;
+            fputs(line.c_str(), stdout); fputc('\n', stdout);
+            if (line == "END") break;
+        }
         return 0;
+    }
+    if (cmd == "state") {
+        uint16_t port = (uint16_t)atoi(argv[2]);
+        std::string head;
+        if (request(port, "STATE", nullptr, &head) != 0)
+            return 1;
+        puts(head.c_str());
+        return 0;
+    }
+    if (cmd == "backfill") {
+        // backfill PORT FROM TO LEN SEED [CORRUPT_SEQ TRUNC_BYTES]
+        //   submit the deterministic source trajectory for batches FROM..TO;
+        //   if CORRUPT_SEQ is given, truncate that batch's first payload by
+        //   TRUNC_BYTES to simulate corrupted source (conflict must reject).
+        uint16_t port = (uint16_t)atoi(argv[2]);
+        uint64_t from = strtoull(argv[3], nullptr, 10);
+        uint64_t to = strtoull(argv[4], nullptr, 10);
+        uint32_t len = argc > 5 ? (uint32_t)atoi(argv[5]) : 4096;
+        uint64_t seed = argc > 6 ? strtoull(argv[6], nullptr, 0) : 0xC0FFEE;
+        uint64_t corrupt = argc > 7 ? strtoull(argv[7], nullptr, 10) : 0;
+        uint32_t trunc = argc > 8 ? (uint32_t)atoi(argv[8]) : 0;
+        std::string body;
+        for (uint64_t s = from; s <= to; ++s) {
+            Batch b = make_batch(s, 0, 32, len, seed);
+            if (corrupt && s == corrupt && !b.ops.empty())
+                b.ops[0].value.resize(
+                    b.ops[0].value.size() > trunc
+                        ? b.ops[0].value.size() - trunc : 0);
+            body += b.encode();
+        }
+        int fd = tcp_connect(port);
+        if (fd < 0) { fprintf(stderr, "connect failed\n"); return 1; }
+        Conn c(fd);
+        c.put_line("BACKFILL BATCH " + std::to_string(from) +
+                   " LEN " + std::to_string(body.size()));
+        c.put_bytes(body.data(), body.size());
+        std::string head;
+        if (!c.get_line(head)) return 1;
+        puts(head.c_str());
+        return head.rfind("OK", 0) == 0 ? 0 : 1;
     }
     if (cmd == "rebuild") {
         uint16_t port = (uint16_t)atoi(argv[2]);
@@ -89,6 +135,34 @@ int main(int argc, char **argv) {
     }
     if (cmd == "dirsize") {
         printf("%lld\n", (long long)dir_size(argv[2]));
+        return 0;
+    }
+    if (cmd == "refboard") {
+        // refboard FILE TIP [SEED] [LEN] — dump the terminal-style reference
+        // board for the deterministic 32-op trajectory over batches 1..TIP.
+        std::string path = argv[2];
+        uint64_t tip = strtoull(argv[3], nullptr, 10);
+        uint64_t seed = argc > 4 ? strtoull(argv[4], nullptr, 0) : 0xC0FFEE;
+        uint32_t vlen = argc > 5 ? (uint32_t)atoi(argv[5]) : 4096;
+        std::vector<std::string> board(MAX_ITEMS);
+        for (uint64_t s = 1; s <= tip; ++s) {
+            Batch b = make_batch(s, 0, 32, vlen, seed);
+            for (const Op &op : b.ops) board[op.id] = op.value;
+        }
+        std::string s = "CURSOR " + std::to_string(tip) +
+                        " HASH " + board_hash(board) +
+                        " APPLIED " + std::to_string(tip) +
+                        " SWITCHES 0 PENDING 0\n";
+        for (uint32_t id = 0; id < MAX_ITEMS; ++id) {
+            if (board[id].empty()) continue;
+            s += "ITEM " + std::to_string(id) +
+                 " LEN " + std::to_string(board[id].size()) +
+                 " HASH " + sha256_hex(board[id]) + "\n";
+        }
+        s += "END\n";
+        if (!write_file_atomic(path, s)) { fprintf(stderr, "write failed\n"); return 1; }
+        printf("refboard %s tip=%llu hash=%s\n", path.c_str(),
+               (unsigned long long)tip, board_hash(board).c_str());
         return 0;
     }
     if (cmd == "ctrl") {

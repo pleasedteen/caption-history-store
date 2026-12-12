@@ -24,6 +24,8 @@ struct Terminal {
     uint32_t id;
     uint16_t svc_port, ctrl_port;
     int snap_pace_ms = 0;          // per-64KiB download pacing delay
+    int read_delay_ms = 0;         // pause between poll cycles (slow reader)
+    uint64_t poll_max = 16ull << 20; // bytes requested per POLL
     std::string events_path;
 
     std::mutex mu;
@@ -143,7 +145,7 @@ struct Terminal {
 
             if (!c.put_line("POLL TERM " + std::to_string(id) +
                             " CURSOR " + std::to_string(cursor) +
-                            " MAX " + std::to_string(16ull << 20))) {
+                            " MAX " + std::to_string(poll_max))) {
                 c.close(); c = connect_forever(); continue;
             }
             std::string line;
@@ -222,7 +224,12 @@ struct Terminal {
                     lk.unlock();
                     c.close(); c = connect_forever(); continue;
                 }
+                lk.unlock();
+                if (read_delay_ms > 0) sleep_ms(read_delay_ms);
+                continue;
             }
+            lk.unlock();
+            if (read_delay_ms > 0) sleep_ms(read_delay_ms);
         }
         c.close();
         event("EXIT");
@@ -319,13 +326,18 @@ int main(int argc, char **argv) {
             t.ctrl_port = (uint16_t)atoi(argv[++i]);
         else if (arg == "--snap-pace" && i + 1 < argc)
             t.snap_pace_ms = atoi(argv[++i]);
+        else if (arg == "--read-delay" && i + 1 < argc)
+            t.read_delay_ms = atoi(argv[++i]);
+        else if (arg == "--poll-max" && i + 1 < argc)
+            t.poll_max = strtoull(argv[++i], nullptr, 10);
         else if (arg == "--events" && i + 1 < argc)
             t.events_path = argv[++i];
     }
     if (!t.id || !t.svc_port || !t.ctrl_port) {
         fprintf(stderr,
                 "usage: terminal --id T --port P --ctrl C "
-                "[--snap-pace MS] [--events PATH]\n");
+                "[--snap-pace MS] [--read-delay MS] [--poll-max B] "
+                "[--events PATH]\n");
         return 2;
     }
     t.evlog.open(t.events_path, std::ios::out | std::ios::trunc);

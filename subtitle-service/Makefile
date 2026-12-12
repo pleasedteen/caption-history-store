@@ -4,7 +4,7 @@ BIN := build
 SRC := src
 
 ALL := $(BIN)/service $(BIN)/terminal $(BIN)/editor \
-       $(BIN)/watchdog $(BIN)/tool $(BIN)/verify
+       $(BIN)/watchdog $(BIN)/tool $(BIN)/verify $(BIN)/seed
 
 all: $(ALL)
 
